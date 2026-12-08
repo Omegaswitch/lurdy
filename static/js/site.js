@@ -174,7 +174,7 @@
       if (!d || Date.now() - d.t > 30 * 864e5) localStorage.removeItem(k);
     });
   } catch (e) {}
-  var LIMIT = 4 * 1024 * 1024, MAX_FILES = 5, PDF_SHRINK_FROM = 1024 * 1024;
+  var LIMIT = 4 * 1024 * 1024, MAX_FILES = 10, PDF_SHRINK_FROM = 1024 * 1024;
   var TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 
   // The loader (a plain port of the AbstractCubeIsometricLoader component): a 5×5 dot cube whose dots light up in turn

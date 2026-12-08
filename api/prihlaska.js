@@ -18,7 +18,7 @@ const ADMIN_URL = (process.env.LURDY_ADMIN_URL || "https://lurdy.vercel.app").re
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const MAX_BODY = 4.4 * 1024 * 1024; // Vercel refuses request bodies over 4.5 MB
-const MAX_FILES = 5;
+const MAX_FILES = 10;  // the real limit is the total size (MAX_BODY), checked as well
 const MAGIC = [[[0x25, 0x50, 0x44, 0x46], "application/pdf"], [[0xff, 0xd8, 0xff], "image/jpeg"], [[0x89, 0x50, 0x4e, 0x47], "image/png"], [[0x52, 0x49, 0x46, 0x46], "image/webp"]];
 const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+$/;  // what the browser's type=email accepts
 

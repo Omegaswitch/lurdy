@@ -86,7 +86,7 @@ const good = { form: "poutnici", lang: "en", name: "Jan <b>Novák</b>", birth_d:
   assert.ok(sent[0].text.includes("diabetická, neslaná"), "repeated checkbox values survive multipart");
   sent.length = 0;
   assert.equal((await multipart(good, [["virus.pdf", Buffer.from("MZ\x90")]])).status, 400, "file checked by content, not name");
-  assert.equal((await multipart(good, Array(6).fill(["a.pdf", Buffer.from("%PDF")]))).status, 400, "at most 5 files");
+  assert.equal((await multipart(good, Array(11).fill(["a.pdf", Buffer.from("%PDF")]))).status, 400, "at most 10 files");
   assert.equal(sent.length, 0);
   // connected to the management platform: identity, contact and emergency contact only
   assert.equal(intakes.length, 0, "not connected: nothing leaves but the e-mail");
