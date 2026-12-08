@@ -247,6 +247,12 @@
   }
   function fillIn(s, kw) { return s.replace(/\{(\w+)\}/g, function (m, k) { return k in kw ? kw[k] : m; }); }
   var cartBox = document.querySelector(".cart"), CU = cartBox ? JSON.parse(cartBox.getAttribute("data-ui")) : null;
+  // phones: a tap on the dimmed page behind the open list (body::after, site.css) closes it
+  if (cartBox) document.addEventListener("click", function (e) {
+    if (e.target !== document.body || !cartBox.classList.contains("open")) return;
+    cartBox.classList.remove("open");
+    var t = cartBox.querySelector(".cart-toggle"); if (t) t.setAttribute("aria-expanded", "false");
+  });
   function cartBadge(n) {
     document.querySelectorAll(".nav-apply > a, .nav-cta").forEach(function (a) {
       var b = a.querySelector(".cart-count");
