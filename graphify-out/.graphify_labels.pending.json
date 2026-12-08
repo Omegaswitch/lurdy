@@ -100,5 +100,7 @@
   "98": "Přihlášky z webu → Lourdes 2027",
   "99": "14_register.sql",
   "100": "Applications.tsx",
-  "101": "@supabase/supabase-js@2.118.0"
+  "101": "@supabase/supabase-js@2.118.0",
+  "102": "service-worker.js",
+  "103": "sw.js"
 }

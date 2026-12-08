@@ -1,17 +1,17 @@
-# Graph Report - lurdy  (2026-11-23)
+# Graph Report - lurdy  (2026-12-08)
 
 ## Corpus Check
-- 190 files · ~162,602 words
+- 192 files · ~163,072 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 40 file(s) not represented in the graph (top: .woff2 24, (none) 5, .example 2)
 
 ## Summary
-- 1512 nodes · 3424 edges · 102 communities (64 shown, 38 thin omitted)
+- 1514 nodes · 3424 edges · 104 communities (64 shown, 40 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 44 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b98971df`
+- Built from commit: `93f9bde4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -133,7 +133,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (102 total, 38 thin omitted)
+## Communities (104 total, 40 thin omitted)
 
 ### Community 0 - "steps"
 Cohesion: 0.10
@@ -393,8 +393,8 @@ Nodes (12): Application, czDate(), Decide(), accept(), decline(), Decided(), rem
 
 ## Knowledge Gaps
 - **10 isolated node(s):** `PGDATABASE`, `PGHOST`, `PGPORT`, `PGUSER`, `../tsconfig.base.json` (+5 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 556 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **38 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 558 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **40 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
