@@ -372,7 +372,6 @@ def form_html(form, lang):
  data-errors="{esc(json.dumps({k[3:].lower(): u[k] for k in ('errSummary', 'errRequired', 'errChoose', 'errEmail', 'errFormat', 'errConsent')}, ensure_ascii=False))}">
  <input type="hidden" name="form" value="{form}"><input type="hidden" name="lang" value="{lang}">
  <p class="small">{esc(u['required'])}</p>
- <p class="small draft-note" hidden>{esc(u['draftNote'])} <button class="link-btn" type="button" data-clear>{esc(u['draftClear'])}</button></p>
  <fieldset>{fields}</fieldset>
  <fieldset><legend>{esc(u['declarationTitle'])}</legend>
   <label class="consent"><input type="checkbox" name="declaration" value="yes" required> <span>{esc(u['declaration'])} <span aria-hidden="true">*</span></span></label>
@@ -384,6 +383,7 @@ def form_html(form, lang):
  <button class="btn btn--ghost btn--cart" type="button" data-cart hidden>{esc(u['cartAdd'])}</button>
  <button class="link-btn" type="button" data-cart-draft hidden>{esc(u['cartDraft'])}</button>
  <p class="small">{esc(u['copyNote'])}</p>
+ <p class="small draft-note" hidden>{esc(u['draftNote'])} <button class="link-btn" type="button" data-clear>{esc(u['draftClear'])}</button></p>
  <div class="progress" hidden><progress max="100"></progress><span role="status"></span></div>
  <p class="form-error" role="alert" hidden></p></div>
 </form>"""
