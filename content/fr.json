@@ -394,7 +394,7 @@
   "helpsick": "Souhaitez-vous aider activement les malades ?",
   "attachments": "Pièces jointes",
   "files": "Joindre des fichiers",
-  "files_hint": "Par exemple un rapport médical. Photos ou PDF, 5 fichiers et 4 Mo au total au maximum.",
+  "files_hint": "Par exemple un rapport médical. Photos ou PDF, 5 fichiers au maximum.",
   "gender": "Sexe",
   "stay": "Où logerez-vous à Lourdes ?",
   "stay_hint": "En cas de doute, choisissez l’Accueil – nous en parlerons avec vous par téléphone.",

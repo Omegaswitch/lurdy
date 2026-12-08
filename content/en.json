@@ -394,7 +394,7 @@
   "helpsick": "Would you like to help the sick actively?",
   "attachments": "Attachments",
   "files": "Attach files",
-  "files_hint": "For example a medical report. Photos or PDFs, up to 5 files and 4 MB in total.",
+  "files_hint": "For example a medical report. Photos or PDFs, up to 5 files.",
   "gender": "Gender",
   "stay": "Where will you stay in Lourdes?",
   "stay_hint": "If you are not sure, choose the Accueil – we will talk it through with you by phone.",
