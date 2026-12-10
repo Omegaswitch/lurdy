@@ -373,6 +373,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .form-cards a:hover .btn--big:not(.btn--soon){background:#c40f0d}
 .form-cards a:hover .btn--big:not(.btn--soon)::after{transform:translateX(5px)}
 /* not open yet: grey, and it stays grey on hover */
+.form-cards a.chosen{box-shadow:0 0 0 2px var(--red)}
 .btn--soon,.btn--soon:hover,.form-cards a:hover .btn--soon{background:var(--grey);color:var(--muted);box-shadow:none;transform:none}
 .form-cards a[data-off-until]{pointer-events:none;cursor:default}
 @media (max-width:760px){.form-cards{grid-template-columns:1fr}}

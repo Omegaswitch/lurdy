@@ -132,12 +132,12 @@
   "opensLater": "Le iscrizioni si apriranno il {date}. Fino ad allora non è possibile iscriversi – torni a trovarci in quella data.",
   "regPartly": "Le iscrizioni per il team sono aperte; malati e pellegrini potranno iscriversi dal {date}.",
   "chooseForm": "Scelga il modulo",
-  "fillIn": "Compila il modulo",
+  "fillIn": "Scegli",
   "opensBtn": "Apre il {date}",
   "wzSteps": [
+   "Scelta del modulo",
    "Come funziona",
-   "Consenso",
-   "Scelta del modulo"
+   "Consenso"
   ],
   "wzNext": "Continua",
   "wzAgree": "Ho capito, continua",

@@ -117,17 +117,31 @@
         back.addEventListener("click", function () { history.state && history.state.wz === k ? history.back() : go(k - 1, true); });
         nav.appendChild(back);
       }
-      if (k < steps.length - 1) {
-        var next = document.createElement("button");
+      if (k > 0) {  // the first step moves on by choosing a card; the last opens the chosen form
+        var next = document.createElement("button"), last = k === steps.length - 1;
         next.type = "button"; next.className = "btn btn--big";
-        next.textContent = wz.getAttribute(k === steps.length - 2 ? "data-agree" : "data-next");
-        next.addEventListener("click", function () { go(k + 1, true); });
+        next.textContent = wz.getAttribute(last ? "data-agree" : "data-next");
+        next.addEventListener("click", function () { if (last) { if (chosen) location.href = chosen; else go(0, true); } else go(k + 1, true); });
         nav.appendChild(next);
       }
-      s.appendChild(nav);
+      if (nav.children.length) s.appendChild(nav);  // the first step has no buttons
     });
+    var chosen = null;
+    try { chosen = sessionStorage.getItem("wz-form"); } catch (e) {}
+    function mark() { wz.querySelectorAll(".form-cards a").forEach(function (a) { a.classList.toggle("chosen", a.getAttribute("href") === chosen); }); }
+    wz.querySelectorAll(".form-cards a").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (a.hasAttribute("data-off-until")) return;
+        e.preventDefault();
+        chosen = a.getAttribute("href");
+        try { sessionStorage.setItem("wz-form", chosen); } catch (e2) {}
+        mark(); go(1, true);
+      });
+    });
+    mark();
     wz.classList.add("wz-on");
     function go(k, push) {
+      if (k > 0 && !chosen) k = 0;  // the later steps need a chosen form
       var forward = k > at;
       steps.forEach(function (s, j) { s.hidden = j !== k; s.classList.remove("wz-in-next", "wz-in-back"); });
       void steps[k].offsetWidth;  // restart the slide
@@ -146,7 +160,7 @@
     }
     function fromHash() {  // a link to a step, else straight to the forms when this browser has saved applications
       var m = /^#krok-(\d)$/.exec(location.hash);
-      return m ? Math.min(steps.length, Math.max(1, +m[1])) - 1 : cartGet().length ? steps.length - 1 : 0;
+      return m ? Math.min(steps.length, Math.max(1, +m[1])) - 1 : 0;
     }
     go(fromHash(), false);
     addEventListener("popstate", function (e) { go(e.state && e.state.wz != null ? e.state.wz : fromHash(), false); });

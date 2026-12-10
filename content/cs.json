@@ -132,12 +132,12 @@
   "opensLater": "Přihlášky otevřeme {date}. Do té doby se přihlásit nelze – přijďte se prosím podívat znovu.",
   "regPartly": "Přihlášky týmu jsou otevřeny, nemocní a poutníci se mohou přihlásit od {date}.",
   "chooseForm": "Vyberte přihlášku",
-  "fillIn": "Vyplnit přihlášku",
+  "fillIn": "Vybrat",
   "opensBtn": "Přihlašování od {date}",
   "wzSteps": [
+   "Výběr přihlášky",
    "Jak to funguje",
-   "Souhlas",
-   "Výběr přihlášky"
+   "Souhlas"
   ],
   "wzNext": "Pokračovat",
   "wzAgree": "Rozumím, pokračovat",

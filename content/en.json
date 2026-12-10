@@ -132,12 +132,12 @@
   "opensLater": "Applications open on {date}. Until then it is not possible to apply – please come back then.",
   "regPartly": "Team applications are open; sick pilgrims and pilgrims can apply from {date}.",
   "chooseForm": "Choose your application",
-  "fillIn": "Fill in the form",
+  "fillIn": "Choose",
   "opensBtn": "Opens {date}",
   "wzSteps": [
+   "Choose a form",
    "How it works",
-   "Consent",
-   "Choose a form"
+   "Consent"
   ],
   "wzNext": "Continue",
   "wzAgree": "I understand, continue",

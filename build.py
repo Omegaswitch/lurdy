@@ -128,7 +128,7 @@ def nav_html(lang, key):
         p = t["pages"][k]
         cur = ' aria-current="page"' if k == key else (' class="is-active"' if k == top else "")
         sub = ""
-        if k in CHILDREN:
+        if k in CHILDREN and k != "prihlasky":  # Přihlášky opens its page, where the form is chosen
             items = "".join(f'<li><a href="{url_of(c, lang)}">{esc(t["pages"][c]["title"])}</a></li>' for c in CHILDREN[k])
             sub = (f'<button class="sub-toggle" type="button" aria-expanded="false" aria-label="{esc(p["title"])}: {esc(t["ui"]["morePages"])}">'
                    f'<span aria-hidden="true"></span></button><ul class="sub">{items}</ul>')
@@ -469,13 +469,14 @@ def render_section(key, lang):
                       f'<span class="btn btn--big" data-opens="{opens}" hidden>{esc(u["fillIn"])}</span>')
             off = f' data-off-until="{opens}" aria-disabled="true" tabindex="-1"' if opens and opens > today else ""  # not clickable until it opens
             return f'<li><a href="{url_of(k, lang)}"{off}><b>{esc(t["pages"][k]["title"])}</b><span class="card-lead">{esc(t["pages"][k]["lead"])}</span>{go}</a></li>'
-        # three steps (how it works, consent, choose); site.js shows them one at a time, without it they read as one page
+        # three steps: choose the form, how it works, consent; site.js shows them one at a time and opens the chosen form
+        # after the consent. Without it they read as one page and the cards link straight to the forms.
         how, consent = fill(t["pages"][key]["body"], **kw).split("<h2>", 1)
         wz = f' data-names="{esc(json.dumps(u["wzSteps"], ensure_ascii=False))}" data-next="{esc(u["wzNext"])}" data-agree="{esc(u["wzAgree"])}" data-back="{esc(u["wzBack"])}"'
-        inner = (f'<div class="wizard"{wz}><section class="wz-step prose">{how}</section><section class="wz-step prose"><h2>{consent}</section>'
-                 f'<section class="wz-step choose" aria-labelledby="choose-title"><h2 id="choose-title" class="display-m">{esc(u["chooseForm"])}</h2>'
+        inner = (f'<div class="wizard"{wz}><section class="wz-step choose" aria-labelledby="choose-title"><h2 id="choose-title" class="display-m">{esc(u["chooseForm"])}</h2>'
                  f'<p class="notice{" is-open" if SITE["registrationOpen"] else ""}">{reg_html(lang)}</p>'
-                 f'<ul class="form-cards">{"".join(card(k) for k in CHILDREN["prihlasky"])}</ul></section></div>')
+                 f'<ul class="form-cards">{"".join(card(k) for k in CHILDREN["prihlasky"])}</ul></section>'
+                 f'<section class="wz-step prose">{how}</section><section class="wz-step prose"><h2>{consent}</section></div>')
     return page(key, lang, inner)
 
 
