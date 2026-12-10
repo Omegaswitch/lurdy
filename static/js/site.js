@@ -131,12 +131,19 @@
     // Choosing a card asks for the code inside the card: it grows to show a field and a button; the loader runs while
     // it is checked, then the field turns green with a tick and the steps go on. Kept in this browser once right.
     var hash = wz.getAttribute("data-code-hash");
+    // only the chosen card grows: the others keep the height they have now
+    function holdOthers(li) {
+      var list = wz.querySelector(".form-cards");
+      list.querySelectorAll("li").forEach(function (x) { x.style.height = li && x !== li ? x.offsetHeight + "px" : ""; });
+      list.classList.toggle("one-open", !!li);
+    }
     function withCode(li, then) {
       if (!hash || !window.crypto || !crypto.subtle) return then();
       var known = codeGet();
       sha256(known).then(function (h) {
         if (known && h === hash) return then();
         wz.querySelectorAll(".form-cards li.asking").forEach(function (x) { if (x !== li) x.classList.remove("asking"); });
+        holdOthers(li);
         var box = li.querySelector(".card-code");
         if (!box) {
           box = document.createElement("div"); box.className = "card-code";
@@ -166,7 +173,7 @@
           inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); check(); } });
           li.appendChild(box);
         }
-        box._then = function () { li.classList.remove("asking"); then(); };
+        box._then = function () { li.classList.remove("asking"); holdOthers(null); then(); };
         void box.offsetWidth; li.classList.add("asking");
         setTimeout(function () { box.querySelector("input").focus({ preventScroll: true }); }, 250);
       });

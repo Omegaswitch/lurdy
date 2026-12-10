@@ -378,6 +378,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 /* the code, asked inside the chosen card: it grows downwards to show the field and its button */
 .card-code{display:grid;grid-template-rows:0fr;transition:grid-template-rows 320ms var(--ease)}
 .card-code>div{overflow:hidden;min-height:0;padding:0 var(--s5);display:grid;gap:var(--s2)}
+.form-cards.one-open{align-items:start}
 .form-cards li.asking .card-code{grid-template-rows:1fr}
 .form-cards li.asking .card-code>div{padding-bottom:var(--s5)}
 .form-cards li.asking a .btn--big{display:none}
