@@ -2,6 +2,7 @@
  "baseUrl": "https://www.lurdy.eu",
  "languages": ["cs", "en", "fr", "it", "de"],
  "registrationOpen": true,
+  "codeHash": "44cd5bd01cde166b7de97681790ea252e4a0fe30741780955212baf9b0020da9",
   "opensOn": { "nemocni": "2027-01-15", "poutnici": "2027-01-15" },
  "pilgrimage": {"number": 66, "start": "2027-04-29", "end": "2027-05-03"},
  "last": {"number": 65, "start": "2026-04-30", "end": "2026-05-04", "image": "/media/2019"},

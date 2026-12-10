@@ -371,6 +371,12 @@ def form_html(form, lang):
  data-dlg-send="{esc(u['subsidyContinue'])}" data-dlg-back="{esc(u['subsidyBack'])}" data-dlg-choose="{esc(u['subsidyChoose'])}"
  data-errors="{esc(json.dumps({k[3:].lower(): u[k] for k in ('errSummary', 'errRequired', 'errChoose', 'errEmail', 'errFormat', 'errConsent')}, ensure_ascii=False))}">
  <input type="hidden" name="form" value="{form}"><input type="hidden" name="lang" value="{lang}">
+ <div class="field gate" data-hash="{SITE.get('codeHash', '')}" data-wrong="{esc(u['codeWrong'])}">
+  <p class="gate-title">{esc(u['gateTitle'])}</p><p class="small">{esc(u['gateText'])}</p>
+  <label for="{form}-code">{esc(u['gateLabel'])} <span aria-hidden="true">*</span></label>
+  <input id="{form}-code" name="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="60">
+  <button class="btn gate-go" type="button" hidden>{esc(u['gateGo'])}</button><p class="field-error" hidden></p>
+ </div>
  <p class="small">{esc(u['required'])}</p>
  <fieldset>{fields}</fieldset>
  <fieldset><legend>{esc(u['declarationTitle'])}</legend>

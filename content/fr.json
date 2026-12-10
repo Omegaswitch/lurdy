@@ -166,7 +166,12 @@
   "cartFinish": "Terminer",
   "cartUndone": "Les inscriptions non terminées ne sont pas envoyées – terminez-les d’abord.",
   "cartNoName": "Sans nom",
-  "cartDraftSaved": "Brouillon enregistré. Vous pouvez y revenir à tout moment."
+  "cartDraftSaved": "Brouillon enregistré. Vous pouvez y revenir à tout moment.",
+  "gateTitle": "Les inscriptions sont protégées par un code",
+  "gateText": "Les organisateurs du pèlerinage vous donneront le code.",
+  "gateLabel": "Code",
+  "gateGo": "Continuer",
+  "codeWrong": "Le code n’est pas correct. Vérifiez-le ou écrivez à lurdy@lurdy.eu."
  },
  "nav": [
   "ucast",

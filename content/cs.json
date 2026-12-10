@@ -166,7 +166,12 @@
   "cartFinish": "Dokončit",
   "cartUndone": "Nedokončené přihlášky se neodešlou – nejdřív je dokončete.",
   "cartNoName": "Bez jména",
-  "cartDraftSaved": "Rozpracovaná přihláška je uložená. Můžete se k ní kdykoli vrátit."
+  "cartDraftSaved": "Rozpracovaná přihláška je uložená. Můžete se k ní kdykoli vrátit.",
+  "gateTitle": "Přihlášky jsou chráněné kódem",
+  "gateText": "Kód vám dají organizátoři pouti.",
+  "gateLabel": "Kód",
+  "gateGo": "Pokračovat",
+  "codeWrong": "Kód není správný. Zkontrolujte ho prosím, nebo napište na lurdy@lurdy.eu."
  },
  "nav": [
   "ucast",

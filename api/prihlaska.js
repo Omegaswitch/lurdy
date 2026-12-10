@@ -114,7 +114,7 @@ async function sheets(form, lang, name, sent, rows, attached) {
 function fail(res, lang, form, status) {
   const t = TEXT[lang] || CS;
   const back = form ? t.pages[form].url : t.pages.prihlasky.url;
-  const why = { 403: t.ui.onlineClosed, 413: t.ui.filesTooBig, 502: t.ui.errorServer }[status] || t.ui.errorText;
+  const why = { 401: t.ui.codeWrong, 403: t.ui.onlineClosed, 413: t.ui.filesTooBig, 502: t.ui.errorServer }[status] || t.ui.errorText;
   res.statusCode = status;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.end(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">` +
@@ -173,6 +173,11 @@ module.exports = async (req, res) => {
   if (opens && new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Prague" }) < opens) return fail(res, lang, form, 403);
   const done = () => { res.statusCode = 303; res.setHeader("Location", TEXT[lang].pages.odeslano.url); res.end(); };
   if (body.web) return done();  // honeypot: bots fill every field; pretend it worked
+  // applications are locked by a code (site.json codeHash, its SHA-256): only people who were given it can apply
+  if (SITE.codeHash) {
+    const given = typeof body.code === "string" ? body.code.trim().toLowerCase() : "";
+    if (require("crypto").createHash("sha256").update(given).digest("hex") !== SITE.codeHash) return fail(res, lang, form, 401);
+  }
   // a drop-down with "other": the written-in value stands in for it (the title)
   for (const f of FORMS[form]) if (f.list && body[f.k] === "_other") body[f.k] = typeof body[`${f.k}_other`] === "string" ? body[`${f.k}_other`] : "";
   const rows = clean(FORMS[form].filter((f) => f.t !== "file"), body);

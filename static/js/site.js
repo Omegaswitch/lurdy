@@ -323,7 +323,7 @@
         }, Promise.resolve([]));
       }).then(function (files) {
         var data = new FormData();
-        data.append("form", it.form); data.append("lang", it.lang); data.append("declaration", "yes"); data.append("consent", "yes");
+        data.append("form", it.form); data.append("lang", it.lang); data.append("declaration", "yes"); data.append("consent", "yes"); data.append("code", codeGet());
         Object.keys(it.f).forEach(function (k) { [].concat(it.f[k]).forEach(function (v) { data.append(k, v); }); });
         files.forEach(function (x) { data.append("files", x, x.name); });
         return fetch(ACTION, { method: "POST", body: data });
@@ -362,8 +362,36 @@
     box.addEventListener("keydown", function (e) { if (e.key === "Escape") back(); });
   });
 
+  // The code that unlocks the forms: checked here against its fingerprint (the code itself is not in the page), kept
+  // in this browser once right, and sent with every application; the server checks it again.
+  var CODE = "regcode";
+  function codeGet() { try { return localStorage.getItem(CODE) || ""; } catch (e) { return ""; } }
+  function sha256(text) {
+    if (!(window.crypto && crypto.subtle)) return Promise.resolve("");
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    });
+  }
+
   document.querySelectorAll("form.apply").forEach(function (f) {
     var b = f.querySelector("button[type=submit]");
+    var gate = f.querySelector(".gate");
+    if (gate && gate.getAttribute("data-hash") && window.crypto && crypto.subtle) {
+      var codeIn = gate.querySelector("input"), go = gate.querySelector(".gate-go"), bad = gate.querySelector(".field-error");
+      var open = function (code) { codeIn.value = code; f.classList.remove("locked"); gate.hidden = true; };
+      var tryCode = function () {
+        var code = codeIn.value.trim().toLowerCase();
+        sha256(code).then(function (h) {
+          if (h === gate.getAttribute("data-hash")) { try { localStorage.setItem(CODE, code); } catch (e) {} open(code); var first = f.querySelector("fieldset input, fieldset select"); if (first) first.focus(); }
+          else { bad.textContent = gate.getAttribute("data-wrong"); bad.hidden = false; codeIn.focus(); codeIn.select(); }
+        });
+      };
+      var known = codeGet();
+      sha256(known).then(function (h) { if (known && h === gate.getAttribute("data-hash")) open(known); });
+      f.classList.add("locked"); go.hidden = false;
+      go.addEventListener("click", tryCode);
+      codeIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tryCode(); } });
+    }
     var input = f.querySelector("input[type=file]");
     var list = f.querySelector(".file-list");
     var bar = f.querySelector(".progress"), meter = bar && bar.querySelector("progress"), label = bar && bar.querySelector("span");
@@ -422,7 +450,7 @@
 
     // the unfinished application is kept in this browser until it is sent (not attachments, not the consents)
     var KEY = "draft:" + f.getAttribute("data-draft"), DAYS30 = 30 * 864e5;
-    var SKIP = { form: 1, lang: 1, web: 1, files: 1, declaration: 1, consent: 1 };
+    var SKIP = { form: 1, lang: 1, web: 1, files: 1, declaration: 1, consent: 1, code: 1 };
     var note = f.querySelector(".draft-note");
     function store(v) { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) {} }
     function collect() {
@@ -468,7 +496,10 @@
       try { sent = sessionStorage.getItem("sent:" + KEY); sessionStorage.removeItem("sent:" + KEY); } catch (e) {}
       if (sent) { f.reset(); chosen = []; render(); if (note) note.hidden = true; }
     });
-    f.addEventListener("reset", function () { setTimeout(function () { f.querySelectorAll("select[data-other]").forEach(syncOther); if (E) clearErrors(); }); });
+    f.addEventListener("reset", function () { setTimeout(function () {
+      f.querySelectorAll("select[data-other]").forEach(syncOther); if (E) clearErrors();
+      var gi = f.querySelector(".gate input"); if (gi && !f.classList.contains("locked")) gi.value = codeGet();  // emptying the form keeps the code
+    }); });
     var clear = f.querySelector("[data-clear]");
     if (clear) clear.addEventListener("click", function () {
       store(null); f.reset(); chosen = []; render(); say(""); note.hidden = true;

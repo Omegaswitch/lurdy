@@ -166,7 +166,12 @@
   "cartFinish": "Fertigstellen",
   "cartUndone": "Unvollständige Anmeldungen werden nicht gesendet – stellen Sie sie zuerst fertig.",
   "cartNoName": "Ohne Namen",
-  "cartDraftSaved": "Entwurf gespeichert. Sie können jederzeit darauf zurückkommen."
+  "cartDraftSaved": "Entwurf gespeichert. Sie können jederzeit darauf zurückkommen.",
+  "gateTitle": "Die Anmeldung ist durch einen Code geschützt",
+  "gateText": "Den Code erhalten Sie von den Organisatoren der Wallfahrt.",
+  "gateLabel": "Code",
+  "gateGo": "Weiter",
+  "codeWrong": "Der Code ist nicht richtig. Bitte prüfen Sie ihn oder schreiben Sie an lurdy@lurdy.eu."
  },
  "nav": [
   "ucast",

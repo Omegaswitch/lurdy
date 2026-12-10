@@ -166,7 +166,12 @@
   "cartFinish": "Finish",
   "cartUndone": "Unfinished applications are not sent – finish them first.",
   "cartNoName": "No name",
-  "cartDraftSaved": "Unfinished application saved. You can come back to it any time."
+  "cartDraftSaved": "Unfinished application saved. You can come back to it any time.",
+  "gateTitle": "Applications are protected by a code",
+  "gateText": "The pilgrimage organisers will give you the code.",
+  "gateLabel": "Code",
+  "gateGo": "Continue",
+  "codeWrong": "The code is not correct. Please check it, or write to lurdy@lurdy.eu."
  },
  "nav": [
   "ucast",

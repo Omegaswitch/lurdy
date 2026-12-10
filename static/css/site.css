@@ -521,6 +521,13 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .apply fieldset.choice{display:block;min-width:0}
 .apply fieldset.choice>legend{font:600 .95rem/1.4 var(--ui);border:0;margin:0 0 4px;padding:0}
 .hint{font-size:.85rem;color:var(--muted)}
+/* the code gate in front of the form (site.js): until it is right, only the gate shows */
+.gate{padding:var(--s5);margin:0 0 var(--s6);background:var(--grey);border-top:3px solid var(--red);gap:var(--s2)}
+.gate-title{margin:0;font:500 1.35rem/1.25 var(--display);color:var(--ink-strong)}
+.gate .small{margin:0 0 var(--s3)}
+.gate input{max-width:20rem}
+.gate-go{margin-top:var(--s3);justify-self:start}
+form.apply.locked>:not(.gate):not(input[type=hidden]){display:none!important}
 /* "?" hints next to questions */
 .tip{position:relative;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:var(--s2);vertical-align:1px;border-radius:50%;border:1.5px solid #9a9a9a;color:#7a7a7a;font:700 .68rem/1 var(--ui);letter-spacing:0;text-transform:none;cursor:help;transition:border-color var(--fast) var(--ease),color var(--fast) var(--ease)}
 .tip:hover,.tip:focus-visible,.tip.open{border-color:var(--red);color:var(--red);outline:none}

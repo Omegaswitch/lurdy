@@ -166,7 +166,12 @@
   "cartFinish": "Completa",
   "cartUndone": "Le iscrizioni incomplete non vengono inviate – le completi prima.",
   "cartNoName": "Senza nome",
-  "cartDraftSaved": "Bozza salvata. Può tornarci in qualsiasi momento."
+  "cartDraftSaved": "Bozza salvata. Può tornarci in qualsiasi momento.",
+  "gateTitle": "Le iscrizioni sono protette da un codice",
+  "gateText": "Il codice glielo daranno gli organizzatori del pellegrinaggio.",
+  "gateLabel": "Codice",
+  "gateGo": "Continua",
+  "codeWrong": "Il codice non è corretto. Lo controlli o scriva a lurdy@lurdy.eu."
  },
  "nav": [
   "ucast",
