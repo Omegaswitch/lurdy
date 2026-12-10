@@ -549,6 +549,10 @@ dialog.ask{border:0;border-top:4px solid var(--red);border-radius:2px;padding:va
 dialog.ask::backdrop{background:rgba(17,17,17,.42);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 dialog.ask fieldset{border:0;padding:0;margin:0}
 dialog.ask legend{font-size:1.35rem;font-weight:700;color:var(--ink-strong);padding:0;margin-bottom:var(--s3)}
+dialog.code-ask label{display:block;margin:var(--s4) 0 var(--s2);font-weight:600;color:var(--ink-strong)}
+dialog.code-ask input{width:100%;max-width:20rem;min-height:46px;padding:10px 12px;border:1px solid #8a8a8a;border-radius:2px;font:inherit;font-size:1rem}
+dialog.code-ask input:focus-visible{outline:2px solid var(--red);outline-offset:0;border-color:var(--red)}
+dialog.code-ask .field-error{margin-top:var(--s2)}
 dialog.ask .opts label{padding:var(--s2) 0}
 .ask-buttons{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
 .apply input:not([type=checkbox]):not([type=radio]),.apply textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #8a8a8a;border-radius:2px;font:inherit;font-size:1rem;color:var(--ink-strong);background:#fff}

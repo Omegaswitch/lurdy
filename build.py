@@ -476,7 +476,13 @@ def render_section(key, lang):
         inner = (f'<div class="wizard"{wz}><section class="wz-step choose" aria-labelledby="choose-title"><h2 id="choose-title" class="display-m">{esc(u["chooseForm"])}</h2>'
                  f'<p class="notice{" is-open" if SITE["registrationOpen"] else ""}">{reg_html(lang)}</p>'
                  f'<ul class="form-cards">{"".join(card(k) for k in CHILDREN["prihlasky"])}</ul></section>'
-                 f'<section class="wz-step prose">{how}</section><section class="wz-step prose"><h2>{consent}</section></div>')
+                 f'<section class="wz-step prose">{how}</section><section class="wz-step prose"><h2>{consent}</section></div>'
+                 # choosing a card asks for the code first, unless this browser already has it (site.js)
+                 f'<dialog class="ask code-ask" aria-labelledby="code-ask-title" data-hash="{SITE.get("codeHash", "")}" data-wrong="{esc(u["codeWrong"])}">'
+                 f'<h2 id="code-ask-title" class="display-s">{esc(u["gateTitle"])}</h2><p class="small">{esc(u["gateText"])}</p>'
+                 f'<label for="code-ask-in">{esc(u["gateLabel"])}</label><input id="code-ask-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60">'
+                 f'<p class="field-error" hidden></p><div class="ask-buttons"><button class="btn" type="button" data-go>{esc(u["gateGo"])}</button>'
+                 f'<button class="btn btn--ghost" type="button" data-back>{esc(u["wzBack"])}</button></div></dialog>')
     return page(key, lang, inner)
 
 

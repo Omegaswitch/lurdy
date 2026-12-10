@@ -128,14 +128,39 @@
     });
     var chosen = null;
     try { chosen = sessionStorage.getItem("wz-form"); } catch (e) {}
+    // the code is asked for when a form is chosen, before the steps go on (kept in this browser once right)
+    var ask = document.querySelector(".code-ask");
+    function withCode(then) {
+      if (!ask || !ask.getAttribute("data-hash") || !window.crypto || !crypto.subtle || !ask.showModal) return then();
+      var hash = ask.getAttribute("data-hash"), known = codeGet();
+      sha256(known).then(function (h) {
+        if (known && h === hash) return then();
+        var inp = ask.querySelector("input"), bad = ask.querySelector(".field-error");
+        bad.hidden = true; inp.value = "";
+        var tryIt = function () {
+          var code = inp.value.trim().toLowerCase();
+          sha256(code).then(function (h2) {
+            if (h2 !== hash) { bad.textContent = ask.getAttribute("data-wrong"); bad.hidden = false; inp.focus(); inp.select(); return; }
+            try { localStorage.setItem("regcode", code); } catch (e) {}
+            ask.close(); then();
+          });
+        };
+        ask.querySelector("[data-go]").onclick = tryIt;
+        ask.querySelector("[data-back]").onclick = function () { ask.close(); };
+        inp.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); tryIt(); } };
+        ask.showModal(); inp.focus();
+      });
+    }
     function mark() { wz.querySelectorAll(".form-cards a").forEach(function (a) { a.classList.toggle("chosen", a.getAttribute("href") === chosen); }); }
     wz.querySelectorAll(".form-cards a").forEach(function (a) {
       a.addEventListener("click", function (e) {
         if (a.hasAttribute("data-off-until")) return;
         e.preventDefault();
-        chosen = a.getAttribute("href");
-        try { sessionStorage.setItem("wz-form", chosen); } catch (e2) {}
-        mark(); go(1, true);
+        withCode(function () {
+          chosen = a.getAttribute("href");
+          try { sessionStorage.setItem("wz-form", chosen); } catch (e2) {}
+          mark(); go(1, true);
+        });
       });
     });
     mark();
@@ -384,8 +409,7 @@
 
   // The code that unlocks the forms: checked here against its fingerprint (the code itself is not in the page), kept
   // in this browser once right, and sent with every application; the server checks it again.
-  var CODE = "regcode";
-  function codeGet() { try { return localStorage.getItem(CODE) || ""; } catch (e) { return ""; } }
+  function codeGet() { try { return localStorage.getItem("regcode") || ""; } catch (e) { return ""; } }
   function sha256(text) {
     if (!(window.crypto && crypto.subtle)) return Promise.resolve("");
     return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
@@ -402,7 +426,7 @@
       var tryCode = function () {
         var code = codeIn.value.trim().toLowerCase();
         sha256(code).then(function (h) {
-          if (h === gate.getAttribute("data-hash")) { try { localStorage.setItem(CODE, code); } catch (e) {} open(code); var first = f.querySelector("fieldset input, fieldset select"); if (first) first.focus(); }
+          if (h === gate.getAttribute("data-hash")) { try { localStorage.setItem("regcode", code); } catch (e) {} open(code); var first = f.querySelector("fieldset input, fieldset select"); if (first) first.focus(); }
           else { bad.textContent = gate.getAttribute("data-wrong"); bad.hidden = false; codeIn.focus(); codeIn.select(); }
         });
       };

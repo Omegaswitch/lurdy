@@ -1,17 +1,17 @@
 # Graph Report - lurdy  (2026-12-10)
 
 ## Corpus Check
-- 192 files · ~163,711 words
+- 192 files · ~163,898 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 40 file(s) not represented in the graph (top: .woff2 24, (none) 5, .example 2)
 
 ## Summary
-- 1517 nodes · 3427 edges · 102 communities (64 shown, 38 thin omitted)
+- 1518 nodes · 3430 edges · 100 communities (63 shown, 37 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 44 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3ea54c27`
+- Built from commit: `d2542ae6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -77,7 +77,7 @@
 - 07_account_deletion.sql
 - 20261019150000_advisor_followup.sql
 - public.participants
-- Participants.tsx
+- src/index.ts
 - Notice
 - STATUS.md
 - useReady
@@ -98,7 +98,6 @@
 - t
 - pnpm-workspace.yaml
 - Register.tsx
-- Reports.tsx
 - 20261023100000_registration_register.sql
 - Přihlášky z webu → Lourdes 2027
 - Applications.tsx
@@ -130,7 +129,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (102 total, 38 thin omitted)
+## Communities (100 total, 37 thin omitted)
 
 ### Community 0 - "steps"
 Cohesion: 0.10
@@ -145,8 +144,8 @@ Cohesion: 0.05
 Nodes (45): build(), cart_box(), contact_card(), crumbs_html(), date_span(), day(), downloads(), facts() (+37 more)
 
 ### Community 3 - "20261018211334_operations.sql"
-Cohesion: 0.12
-Nodes (31): a_inherit, app.check_care_roles(), app.check_leg_capacity(), app.check_leg_facility(), app.check_room_capacity(), app.is_carer_of(), app.is_member(), app.my_category() (+23 more)
+Cohesion: 0.08
+Nodes (35): a_inherit, app.check_care_roles(), app.check_leg_capacity(), app.check_leg_facility(), app.check_room_capacity(), app.is_carer_of(), app.is_member(), app.my_category() (+27 more)
 
 ### Community 4 - "admin/package.json"
 Cohesion: 0.07
@@ -157,11 +156,11 @@ Cohesion: 0.07
 Nodes (36): devDependencies, @axe-core/playwright@4.11.0, @playwright/test@1.56.1, read-excel-file@9.3.10, @supabase/supabase-js@2.118.0, typescript@5.9.3, write-excel-file@4.1.1, read-excel-file (+28 more)
 
 ### Community 6 - "friendlyError"
-Cohesion: 0.09
-Nodes (33): friendlyError(), affected(), FacilityForm(), remove(), save(), NotifyPanel(), add(), remove() (+25 more)
+Cohesion: 0.12
+Nodes (29): friendlyError(), affected(), FacilityForm(), remove(), save(), Announcements(), create(), publish() (+21 more)
 
 ### Community 7 - "20261018211208_foundation.sql"
-Cohesion: 0.12
+Cohesion: 0.09
 Nodes (12): app.active_user(), app.check_participant_refs(), app.is_super_admin(), app.on_auth_user_created(), audit.log, audit_log_edition_at, audit_log_row, editions_one_active (+4 more)
 
 ### Community 8 - "expo"
@@ -177,8 +176,8 @@ Cohesion: 0.11
 Nodes (19): dependencies, expo-camera@~58.0.10, expo-linking@~58.0.13, expo-router@~58.0.24, expo-secure-store@~58.0.2, @lurdy/shared@workspace:*, react-dom@19.3.0, react-native@0.88.0 (+11 more)
 
 ### Community 11 - "Programme.tsx"
-Cohesion: 0.19
-Nodes (17): fromLocalInput(), toLocalInput(), Code, EventCodes(), add(), endNow(), randomEventCode(), audienceLabel() (+9 more)
+Cohesion: 0.16
+Nodes (18): fmtStamp(), fromLocalInput(), toLocalInput(), Code, EventCodes(), add(), endNow(), randomEventCode() (+10 more)
 
 ### Community 12 - "prihlaska.js"
 Cohesion: 0.06
@@ -273,8 +272,8 @@ Cohesion: 0.33
 Nodes (6): E. Database architecture, Entities, Functions (RPC), Integrity and concurrency, Migration strategy, Schemas
 
 ### Community 37 - "Accommodation.tsx"
-Cohesion: 0.17
-Nodes (16): Accommodation(), Affecting, Facility, fold(), kindLabel, kinds, Occupant, Person (+8 more)
+Cohesion: 0.19
+Nodes (12): Accommodation(), Affecting, Facility, fold(), kindLabel, kinds, Occupant, Person (+4 more)
 
 ### Community 38 - "AGENTS.md"
 Cohesion: 0.33
@@ -321,28 +320,28 @@ Cohesion: 0.29
 Nodes (17): public.editions, public.announcement_acks, public.announcements, public.contacts, public.duties, public.duty_assignments, public.events, public.facilities (+9 more)
 
 ### Community 57 - "site.js"
-Cohesion: 0.11
-Nodes (27): boxOf(), cartBadge(), cartGet(), cartPut(), cartRender(), check(), clearErrors(), codeGet() (+19 more)
+Cohesion: 0.10
+Nodes (29): boxOf(), cartBadge(), cartGet(), cartPut(), cartRender(), check(), clearErrors(), codeGet() (+21 more)
 
 ### Community 62 - "20261019133339_remediation.sql"
-Cohesion: 0.10
-Nodes (22): a_guard_fields, app.assign_access_code(), app.check_capacity_change(), app.check_mobility_change(), app.config, app.guard_incident_fields(), app.member_edition_ids(), app.purge_logs() (+14 more)
+Cohesion: 0.09
+Nodes (23): a_guard_fields, app.assign_access_code(), app.check_capacity_change(), app.check_mobility_change(), app.config, app.guard_incident_fields(), app.member_edition_ids(), app.purge_logs() (+15 more)
 
 ### Community 65 - "20261019150000_advisor_followup.sql"
-Cohesion: 0.09
-Nodes (24): guide_pages_slug, incidents_edition, public.guide_pages, public.incidents, public.incident_reports, announcement_acks_user, app.incident_summary(), duties_edition (+16 more)
+Cohesion: 0.15
+Nodes (15): incidents_edition, public.incidents, announcement_acks_user, app.incident_summary(), duties_edition, duties_lead, duties_team, duty_assignments_edition (+7 more)
 
 ### Community 66 - "public.participants"
-Cohesion: 0.09
-Nodes (26): b_facility, public.transport_legs, credentials_one_active, public.credentials, public.issue_credential(), public.my_digital_credential(), public.participant_card(), public.revoke_credential() (+18 more)
+Cohesion: 0.10
+Nodes (30): b_facility, public.participants, public.transport_legs, credentials_one_active, public.credentials, public.issue_credential(), public.my_digital_credential(), public.participant_card() (+22 more)
 
-### Community 67 - "Participants.tsx"
-Cohesion: 0.17
-Nodes (21): Icon(), AiPrompt(), Decision, downloadTemplate(), Existing, exportParticipants(), ImportPanel(), blank (+13 more)
+### Community 67 - "src/index.ts"
+Cohesion: 0.08
+Nodes (35): Announcement, audienceOptions, Contact, AiPrompt(), Decision, downloadTemplate(), Existing, exportParticipants() (+27 more)
 
 ### Community 68 - "Notice"
-Cohesion: 0.11
-Nodes (32): App(), CodeExpiryNotice(), routes, Shell(), useHashPath(), Notice(), Edition(), CodeLogin() (+24 more)
+Cohesion: 0.22
+Nodes (19): App(), CodeExpiryNotice(), routes, Shell(), useHashPath(), Notice(), Edition(), CodeLogin() (+11 more)
 
 ### Community 69 - "STATUS.md"
 Cohesion: 0.16
@@ -350,7 +349,7 @@ Nodes (8): App Store and Google Play checklist, Before submission (organisers / 
 
 ### Community 70 - "useReady"
 Cohesion: 0.17
-Nodes (28): activeNow(), fmtDay(), fmtTime(), fullName(), must(), useLive(), Applications(), AddCarer() (+20 more)
+Nodes (29): activeNow(), fmtDay(), fmtTime(), fullName(), Icon(), must(), useLive(), AddCarer() (+21 more)
 
 ### Community 72 - "Module"
 Cohesion: 0.06
@@ -369,35 +368,31 @@ Cohesion: 0.50
 Nodes (3): c, newsecret, qr
 
 ### Community 89 - "t"
-Cohesion: 0.17
-Nodes (14): Badge(), Badges(), activate(), discard(), print(), saveConfig(), Batch, batchKey() (+6 more)
+Cohesion: 0.15
+Nodes (17): Badge(), Badges(), activate(), discard(), print(), saveConfig(), Batch, batchKey() (+9 more)
 
 ### Community 92 - "Register.tsx"
-Cohesion: 0.10
-Nodes (37): capFields, Check(), czk(), Detail(), Details(), letterLabel, Ov, PersonRow() (+29 more)
-
-### Community 93 - "Reports.tsx"
-Cohesion: 0.12
-Nodes (17): activeReg(), busSections, Care, Contact, Data, Ed, Event, Facility (+9 more)
+Cohesion: 0.07
+Nodes (53): capFields, Check(), czk(), Detail(), Details(), letterLabel, Ov, PersonRow() (+45 more)
 
 ### Community 96 - "20261023100000_registration_register.sql"
 Cohesion: 0.18
 Nodes (14): applications_edition, applications_participant, public.accept_application(), public.applications, z_audit, a_edition, app.assign_varsym(), app.check_private_edition() (+6 more)
 
 ### Community 100 - "Applications.tsx"
-Cohesion: 0.15
-Nodes (13): fmtStamp(), Application, czDate(), Decide(), accept(), decline(), Decided(), remove() (+5 more)
+Cohesion: 0.13
+Nodes (16): Application, Applications(), czDate(), Decide(), accept(), decline(), Decided(), remove() (+8 more)
 
 ## Knowledge Gaps
 - **10 isolated node(s):** `PGDATABASE`, `PGHOST`, `PGPORT`, `PGUSER`, `../tsconfig.base.json` (+5 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 561 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **38 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 560 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `active()` connect `Register.tsx` to `E. Database architecture`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **Are the 12 inferred relationships involving `Module()` (e.g. with `ac()` and `$b()`) actually correct?**
   _`Module()` has 12 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PGDATABASE`, `PGHOST`, `PGPORT` to the rest of the system?**
@@ -405,8 +400,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.09666666666666666 - nodes in this community are weakly interconnected._
 - **Why does `E. Database architecture` connect `E. Database architecture` to `ROADMAP.md`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **Should `ui.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06801246443571332 - nodes in this community are weakly interconnected._
 - **Why does `Entities` connect `E. Database architecture` to `Register.tsx`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
