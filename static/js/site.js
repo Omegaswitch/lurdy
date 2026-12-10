@@ -128,27 +128,47 @@
     });
     var chosen = null;
     try { chosen = sessionStorage.getItem("wz-form"); } catch (e) {}
-    // the code is asked for when a form is chosen, before the steps go on (kept in this browser once right)
-    var ask = document.querySelector(".code-ask");
-    function withCode(then) {
-      if (!ask || !ask.getAttribute("data-hash") || !window.crypto || !crypto.subtle || !ask.showModal) return then();
-      var hash = ask.getAttribute("data-hash"), known = codeGet();
+    // Choosing a card asks for the code inside the card: it grows to show a field and a button; the loader runs while
+    // it is checked, then the field turns green with a tick and the steps go on. Kept in this browser once right.
+    var hash = wz.getAttribute("data-code-hash");
+    function withCode(li, then) {
+      if (!hash || !window.crypto || !crypto.subtle) return then();
+      var known = codeGet();
       sha256(known).then(function (h) {
         if (known && h === hash) return then();
-        var inp = ask.querySelector("input"), bad = ask.querySelector(".field-error");
-        bad.hidden = true; inp.value = "";
-        var tryIt = function () {
-          var code = inp.value.trim().toLowerCase();
-          sha256(code).then(function (h2) {
-            if (h2 !== hash) { bad.textContent = ask.getAttribute("data-wrong"); bad.hidden = false; inp.focus(); inp.select(); return; }
-            try { localStorage.setItem("regcode", code); } catch (e) {}
-            ask.close(); then();
-          });
-        };
-        ask.querySelector("[data-go]").onclick = tryIt;
-        ask.querySelector("[data-back]").onclick = function () { ask.close(); };
-        inp.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); tryIt(); } };
-        ask.showModal(); inp.focus();
+        wz.querySelectorAll(".form-cards li.asking").forEach(function (x) { if (x !== li) x.classList.remove("asking"); });
+        var box = li.querySelector(".card-code");
+        if (!box) {
+          box = document.createElement("div"); box.className = "card-code";
+          box.innerHTML = '<div><p class="small"></p><label></label><div class="code-row"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"></div>' +
+            '<button type="button" class="btn btn--big code-go"></button><p class="field-error" hidden></p></div>';
+          var id = "code-" + Math.random().toString(36).slice(2, 8), inp = box.querySelector("input"), btn = box.querySelector(".code-go"), bad = box.querySelector(".field-error");
+          box.querySelector(".small").textContent = wz.getAttribute("data-code-text");
+          box.querySelector("label").textContent = wz.getAttribute("data-code-label"); box.querySelector("label").htmlFor = id; inp.id = id;
+          btn.textContent = wz.getAttribute("data-code-go");
+          var check = function () {
+            if (btn.disabled) return;
+            var code = inp.value.trim().toLowerCase(), wait = new Promise(function (ok) { setTimeout(ok, 700); });
+            btn.disabled = true; bad.hidden = true; btn.textContent = ""; btn.appendChild(dotLoader());
+            Promise.all([sha256(code), wait]).then(function (r) {
+              if (r[0] !== hash) {
+                btn.disabled = false; btn.textContent = wz.getAttribute("data-code-go");
+                bad.textContent = wz.getAttribute("data-code-wrong"); bad.hidden = false;
+                var row = box.querySelector(".code-row"); row.classList.remove("shake"); void row.offsetWidth; row.classList.add("shake");
+                inp.focus(); inp.select(); return;
+              }
+              try { localStorage.setItem("regcode", code); } catch (e) {}
+              box.querySelector(".code-row").classList.add("ok"); inp.readOnly = true; btn.hidden = true;
+              setTimeout(function () { box._then(); }, 750);
+            });
+          };
+          btn.addEventListener("click", check);
+          inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); check(); } });
+          li.appendChild(box);
+        }
+        box._then = function () { li.classList.remove("asking"); then(); };
+        void box.offsetWidth; li.classList.add("asking");
+        setTimeout(function () { box.querySelector("input").focus({ preventScroll: true }); }, 250);
       });
     }
     function mark() { wz.querySelectorAll(".form-cards a").forEach(function (a) { a.classList.toggle("chosen", a.getAttribute("href") === chosen); }); }
@@ -156,7 +176,7 @@
       a.addEventListener("click", function (e) {
         if (a.hasAttribute("data-off-until")) return;
         e.preventDefault();
-        withCode(function () {
+        withCode(a.parentNode, function () {
           chosen = a.getAttribute("href");
           try { sessionStorage.setItem("wz-form", chosen); } catch (e2) {}
           mark(); go(1, true);

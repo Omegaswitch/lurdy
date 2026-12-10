@@ -364,8 +364,9 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .choose h2{margin-bottom:var(--s4)}
 .choose .notice{margin-bottom:var(--s5);max-width:none}
 .form-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
-.form-cards a{display:flex;flex-direction:column;gap:var(--s3);height:100%;padding:var(--s5);background:#fff;border:1px solid var(--rule);border-top:4px solid var(--red);text-decoration:none;color:var(--ink);transition:box-shadow var(--med) var(--ease),transform var(--med) var(--ease)}
-.form-cards a:hover{box-shadow:0 14px 34px rgba(0,0,0,.12);transform:translateY(-3px)}
+.form-cards li{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule);border-top:4px solid var(--red);transition:box-shadow var(--med) var(--ease),transform var(--med) var(--ease)}
+.form-cards a{flex:1;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s5);text-decoration:none;color:var(--ink)}
+.form-cards li:hover:not(:has(a[data-off-until])){box-shadow:0 14px 34px rgba(0,0,0,.12);transform:translateY(-3px)}
 .form-cards b{font:500 1.4rem/1.2 var(--display);color:var(--ink-strong)}
 .card-lead{flex:1;font-size:.95rem;color:var(--muted)}
 .btn--big{justify-content:center;min-height:54px;width:100%;font-size:1rem;letter-spacing:.02em}
@@ -373,7 +374,31 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .form-cards a:hover .btn--big:not(.btn--soon){background:#c40f0d}
 .form-cards a:hover .btn--big:not(.btn--soon)::after{transform:translateX(5px)}
 /* not open yet: grey, and it stays grey on hover */
-.form-cards a.chosen{box-shadow:0 0 0 2px var(--red)}
+.form-cards li:has(a.chosen),.form-cards li.asking{box-shadow:0 0 0 2px var(--red)}
+/* the code, asked inside the chosen card: it grows downwards to show the field and its button */
+.card-code{display:grid;grid-template-rows:0fr;transition:grid-template-rows 320ms var(--ease)}
+.card-code>div{overflow:hidden;min-height:0;padding:0 var(--s5);display:grid;gap:var(--s2)}
+.form-cards li.asking .card-code{grid-template-rows:1fr}
+.form-cards li.asking .card-code>div{padding-bottom:var(--s5)}
+.form-cards li.asking a .btn--big{display:none}
+.card-code .small{margin:0}
+.card-code label{font-weight:600;color:var(--ink-strong);font-size:.95rem}
+.code-row{position:relative}
+.code-row input{width:100%;min-height:46px;padding:10px 40px 10px 12px;border:1px solid #8a8a8a;border-radius:2px;font:inherit;font-size:1rem;color:var(--ink-strong);background:#fff;transition:background-color 300ms var(--ease),border-color 300ms var(--ease),color 300ms var(--ease)}
+.code-row input:focus-visible{outline:2px solid var(--red);outline-offset:0;border-color:var(--red)}
+.code-go{margin-top:var(--s2)}
+.code-go .dot-loader{--dot-color:#fff}
+.code-go:disabled::after{display:none}
+.code-go:disabled{opacity:1;cursor:progress}
+.code-go .dot-loader.has-bloom span.active{box-shadow:0 0 6px 1px rgba(255,255,255,.8)}
+/* right: the field blurs into green and a tick springs in */
+.code-row.ok input{background:#e8f5ec;border-color:#2e7d4f;color:#1e5c38;animation:code-blur 600ms var(--ease)}
+@keyframes code-blur{0%{filter:none}40%{filter:blur(3px)}100%{filter:none}}
+.code-row::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:15px;margin-top:-10px;border:solid #2e7d4f;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform 360ms cubic-bezier(.34,1.56,.64,1) 220ms}
+.code-row.ok::after{transform:rotate(45deg) scale(1)}
+/* wrong: one small shake */
+.code-row.shake{animation:code-shake 360ms var(--ease)}
+@keyframes code-shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 .btn--soon,.btn--soon:hover,.form-cards a:hover .btn--soon{background:var(--grey);color:var(--muted);box-shadow:none;transform:none}
 .form-cards a[data-off-until]{pointer-events:none;cursor:default}
 @media (max-width:760px){.form-cards{grid-template-columns:1fr}}
@@ -549,10 +574,6 @@ dialog.ask{border:0;border-top:4px solid var(--red);border-radius:2px;padding:va
 dialog.ask::backdrop{background:rgba(17,17,17,.42);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 dialog.ask fieldset{border:0;padding:0;margin:0}
 dialog.ask legend{font-size:1.35rem;font-weight:700;color:var(--ink-strong);padding:0;margin-bottom:var(--s3)}
-dialog.code-ask label{display:block;margin:var(--s4) 0 var(--s2);font-weight:600;color:var(--ink-strong)}
-dialog.code-ask input{width:100%;max-width:20rem;min-height:46px;padding:10px 12px;border:1px solid #8a8a8a;border-radius:2px;font:inherit;font-size:1rem}
-dialog.code-ask input:focus-visible{outline:2px solid var(--red);outline-offset:0;border-color:var(--red)}
-dialog.code-ask .field-error{margin-top:var(--s2)}
 dialog.ask .opts label{padding:var(--s2) 0}
 .ask-buttons{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
 .apply input:not([type=checkbox]):not([type=radio]),.apply textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #8a8a8a;border-radius:2px;font:inherit;font-size:1rem;color:var(--ink-strong);background:#fff}

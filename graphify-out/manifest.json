@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "build.py": {
-    "mtime": 1796927983.529548,
-    "seen": 1796928014.9932358,
-    "ast_hash": "bac59e15651fa25718fb034b2294ff96",
+    "mtime": 1796928145.0169296,
+    "seen": 1796928202.6764226,
+    "ast_hash": "8c815983ef4f2e5c01185b3457c63f6f",
     "semantic_hash": ""
   },
   "check.py": {
@@ -468,9 +468,9 @@
     "semantic_hash": ""
   },
   "static/js/site.js": {
-    "mtime": 1796927983.5303001,
-    "seen": 1796928014.9963129,
-    "ast_hash": "3d9d7ec6d2d74deaf5a7ac49a407274a",
+    "mtime": 1796928145.0175812,
+    "seen": 1796928202.6786819,
+    "ast_hash": "be78e198b50c93484fe0a62bc74b41ef",
     "semantic_hash": ""
   },
   "static/speculation-rules.json": {
