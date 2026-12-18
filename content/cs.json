@@ -171,7 +171,9 @@
   "gateText": "Kód vám dají organizátoři pouti.",
   "gateLabel": "Kód",
   "gateGo": "Pokračovat",
-  "codeWrong": "Kód není správný. Zkontrolujte ho prosím, nebo napište na lurdy@lurdy.eu."
+  "codeWrong": "Kód není správný. Zkontrolujte ho prosím, nebo napište na lurdy@lurdy.eu.",
+  "galleryPending": "Fotografie a zprávu z této pouti doplníme.",
+  "galleryPhotoSoon": "Fotografie připravujeme"
  },
  "nav": [
   "ucast",
@@ -347,7 +349,8 @@
   "2016": "58. řádová pouť proběhla 28. 4. – 2. 5. 2016. 50 členů dobrovolnického týmu pečovalo o 26 našich pánů nemocných a doprovázelo je 109 poutníků.",
   "2017": "59. řádová pouť proběhla 4.–8. 5. 2017. Zúčastnilo se jí opět plné letadlo, 189 osob: 35 pánů nemocných, 49 dobrovolníků a 105 poutníků. Velkou ctí pro všechny byla účast kardinála Dominika Duky.",
   "2018": "60. řádová pouť proběhla 3.–7. 5. 2018. Letadlo bylo opět plné, 189 poutníků: 35 pánů nemocných, o které pečovalo 58 dobrovolníků, a 99 soběstačných poutníků. Poutníky doprovázeli dva jáhni a 9 kněží včetně ostravsko-opavského biskupa Františka Václava Lobkowicze a jeho bratra, tepelského opata Filipa Zdeňka Lobkowicze.",
-  "2019": "61. řádová pouť proběhla 2.–6. 5. 2019. Zúčastnilo se jí 192 poutníků: 104 poutníků ubytovaných v hotelu a 34 pánů nemocných, o které pečovalo 54 dobrovolníků. Poutníky doprovázelo 8 kněží včetně biskupa Františka Václava Lobkowicze a opata Filipa Zdeňka Lobkowicze."
+  "2019": "61. řádová pouť proběhla 2.–6. 5. 2019. Zúčastnilo se jí 192 poutníků: 104 poutníků ubytovaných v hotelu a 34 pánů nemocných, o které pečovalo 54 dobrovolníků. Poutníky doprovázelo 8 kněží včetně biskupa Františka Václava Lobkowicze a opata Filipa Zdeňka Lobkowicze.",
+  "2026": "65. řádová pouť proběhla 30. 4. – 4. 5. 2026. Společná fotografie nemocných, týmu, poutníků a kněží před bazilikou Panny Marie Růžencové."
  },
  "galleryTitle": "Lurdy {year}",
  "fields": {

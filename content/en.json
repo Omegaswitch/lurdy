@@ -171,7 +171,9 @@
   "gateText": "The pilgrimage organisers will give you the code.",
   "gateLabel": "Code",
   "gateGo": "Continue",
-  "codeWrong": "The code is not correct. Please check it, or write to lurdy@lurdy.eu."
+  "codeWrong": "The code is not correct. Please check it, or write to lurdy@lurdy.eu.",
+  "galleryPending": "Photos and a short report from this pilgrimage are coming soon.",
+  "galleryPhotoSoon": "Photos coming soon"
  },
  "nav": [
   "ucast",
@@ -347,7 +349,8 @@
   "2016": "The Order’s 58th pilgrimage took place from 28 April to 2 May 2016. 50 members of the volunteer team cared for 26 of our lords the sick, who were accompanied by 109 pilgrims.",
   "2017": "The Order’s 59th pilgrimage took place from 4 to 8 May 2017. Once again a full plane took part, 189 people: 35 of our lords the sick, 49 volunteers and 105 pilgrims. The presence of Cardinal Dominik Duka was a great honour for everyone.",
   "2018": "The Order’s 60th pilgrimage took place from 3 to 7 May 2018. The plane was full again, with 189 pilgrims: 35 of our lords the sick, cared for by 58 volunteers, and 99 independent pilgrims. The pilgrims were accompanied by two deacons and 9 priests, including the Bishop of Ostrava-Opava, František Václav Lobkowicz, and his brother, the Abbot of Teplá, Filip Zdeněk Lobkowicz.",
-  "2019": "The Order’s 61st pilgrimage took place from 2 to 6 May 2019. It was attended by 192 pilgrims: 104 pilgrims staying at the hotel and 34 of our lords the sick, cared for by 54 volunteers. The pilgrims were accompanied by 8 priests, including Bishop František Václav Lobkowicz and Abbot Filip Zdeněk Lobkowicz."
+  "2019": "The Order’s 61st pilgrimage took place from 2 to 6 May 2019. It was attended by 192 pilgrims: 104 pilgrims staying at the hotel and 34 of our lords the sick, cared for by 54 volunteers. The pilgrims were accompanied by 8 priests, including Bishop František Václav Lobkowicz and Abbot Filip Zdeněk Lobkowicz.",
+  "2026": "The Order’s 65th pilgrimage took place from 30 April to 4 May 2026. The group photo of the sick, the team, the pilgrims and the priests in front of the Rosary Basilica."
  },
  "galleryTitle": "Lourdes {year}",
  "fields": {

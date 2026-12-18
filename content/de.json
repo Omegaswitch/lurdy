@@ -171,7 +171,9 @@
   "gateText": "Den Code erhalten Sie von den Organisatoren der Wallfahrt.",
   "gateLabel": "Code",
   "gateGo": "Weiter",
-  "codeWrong": "Der Code ist nicht richtig. Bitte prüfen Sie ihn oder schreiben Sie an lurdy@lurdy.eu."
+  "codeWrong": "Der Code ist nicht richtig. Bitte prüfen Sie ihn oder schreiben Sie an lurdy@lurdy.eu.",
+  "galleryPending": "Fotos und ein kurzer Bericht von dieser Wallfahrt folgen in Kürze.",
+  "galleryPhotoSoon": "Fotos folgen"
  },
  "nav": [
   "ucast",
@@ -347,7 +349,8 @@
   "2016": "Die 58. Wallfahrt des Ordens fand vom 28. April bis 2. Mai 2016 statt. 50 Mitglieder des Freiwilligenteams kümmerten sich um 26 unserer Herren Kranken, begleitet wurden sie von 109 Pilgern.",
   "2017": "Die 59. Wallfahrt des Ordens fand vom 4. bis 8. Mai 2017 statt. Wieder war das Flugzeug voll besetzt, mit 189 Personen: 35 Herren Kranken, 49 Freiwilligen und 105 Pilgern. Eine große Ehre für alle war die Teilnahme von Kardinal Dominik Duka.",
   "2018": "Die 60. Wallfahrt des Ordens fand vom 3. bis 7. Mai 2018 statt. Das Flugzeug war wieder voll, mit 189 Pilgern: 35 Herren Kranken, um die sich 58 Freiwillige kümmerten, und 99 selbstständigen Pilgern. Die Pilger wurden von zwei Diakonen und 9 Priestern begleitet, darunter der Bischof von Ostrava-Opava, František Václav Lobkowicz, und sein Bruder, der Abt von Tepl, Filip Zdeněk Lobkowicz.",
-  "2019": "Die 61. Wallfahrt des Ordens fand vom 2. bis 6. Mai 2019 statt. Daran nahmen 192 Pilger teil: 104 im Hotel untergebrachte Pilger und 34 Herren Kranke, um die sich 54 Freiwillige kümmerten. Die Pilger wurden von 8 Priestern begleitet, darunter Bischof František Václav Lobkowicz und Abt Filip Zdeněk Lobkowicz."
+  "2019": "Die 61. Wallfahrt des Ordens fand vom 2. bis 6. Mai 2019 statt. Daran nahmen 192 Pilger teil: 104 im Hotel untergebrachte Pilger und 34 Herren Kranke, um die sich 54 Freiwillige kümmerten. Die Pilger wurden von 8 Priestern begleitet, darunter Bischof František Václav Lobkowicz und Abt Filip Zdeněk Lobkowicz.",
+  "2026": "Die 65. Wallfahrt des Ordens fand vom 30. April bis 4. Mai 2026 statt. Das Gruppenfoto der Kranken, des Teams, der Pilger und der Priester vor der Rosenkranzbasilika."
  },
  "galleryTitle": "Lourdes {year}",
  "fields": {

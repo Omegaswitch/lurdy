@@ -171,7 +171,9 @@
   "gateText": "Il codice glielo daranno gli organizzatori del pellegrinaggio.",
   "gateLabel": "Codice",
   "gateGo": "Continua",
-  "codeWrong": "Il codice non è corretto. Lo controlli o scriva a lurdy@lurdy.eu."
+  "codeWrong": "Il codice non è corretto. Lo controlli o scriva a lurdy@lurdy.eu.",
+  "galleryPending": "Le foto e un breve resoconto di questo pellegrinaggio arriveranno presto.",
+  "galleryPhotoSoon": "Foto in arrivo"
  },
  "nav": [
   "ucast",
@@ -347,7 +349,8 @@
   "2016": "Il 58º pellegrinaggio dell’Ordine si svolse dal 28 aprile al 2 maggio 2016. 50 membri della squadra di volontari si presero cura di 26 dei nostri signori malati, accompagnati da 109 pellegrini.",
   "2017": "Il 59º pellegrinaggio dell’Ordine si svolse dal 4 all’8 maggio 2017. Vi partecipò di nuovo un aereo al completo, 189 persone: 35 signori malati, 49 volontari e 105 pellegrini. Fu un grande onore per tutti la presenza del cardinale Dominik Duka.",
   "2018": "Il 60º pellegrinaggio dell’Ordine si svolse dal 3 al 7 maggio 2018. L’aereo era di nuovo al completo, con 189 pellegrini: 35 signori malati, assistiti da 58 volontari, e 99 pellegrini autosufficienti. I pellegrini erano accompagnati da due diaconi e 9 sacerdoti, tra cui il vescovo di Ostrava-Opava František Václav Lobkowicz e suo fratello, l’abate di Teplá Filip Zdeněk Lobkowicz.",
-  "2019": "Il 61º pellegrinaggio dell’Ordine si svolse dal 2 al 6 maggio 2019. Vi parteciparono 192 pellegrini: 104 pellegrini alloggiati in albergo e 34 signori malati, assistiti da 54 volontari. I pellegrini erano accompagnati da 8 sacerdoti, tra cui il vescovo František Václav Lobkowicz e l’abate Filip Zdeněk Lobkowicz."
+  "2019": "Il 61º pellegrinaggio dell’Ordine si svolse dal 2 al 6 maggio 2019. Vi parteciparono 192 pellegrini: 104 pellegrini alloggiati in albergo e 34 signori malati, assistiti da 54 volontari. I pellegrini erano accompagnati da 8 sacerdoti, tra cui il vescovo František Václav Lobkowicz e l’abate Filip Zdeněk Lobkowicz.",
+  "2026": "Il 65º pellegrinaggio dell’Ordine si è svolto dal 30 aprile al 4 maggio 2026. La foto di gruppo di malati, squadra, pellegrini e sacerdoti davanti alla basilica del Rosario."
  },
  "galleryTitle": "Lourdes {year}",
  "fields": {

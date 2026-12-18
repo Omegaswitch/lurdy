@@ -171,7 +171,9 @@
   "gateText": "Les organisateurs du pèlerinage vous donneront le code.",
   "gateLabel": "Code",
   "gateGo": "Continuer",
-  "codeWrong": "Le code n’est pas correct. Vérifiez-le ou écrivez à lurdy@lurdy.eu."
+  "codeWrong": "Le code n’est pas correct. Vérifiez-le ou écrivez à lurdy@lurdy.eu.",
+  "galleryPending": "Les photos et un court récit de ce pèlerinage seront bientôt ajoutés.",
+  "galleryPhotoSoon": "Photos bientôt disponibles"
  },
  "nav": [
   "ucast",
@@ -347,7 +349,8 @@
   "2016": "Le 58e pèlerinage de l’Ordre a eu lieu du 28 avril au 2 mai 2016. 50 membres de l’équipe de bénévoles ont pris soin de 26 de nos seigneurs les malades, accompagnés par 109 pèlerins.",
   "2017": "Le 59e pèlerinage de l’Ordre a eu lieu du 4 au 8 mai 2017. Cette fois encore, l’avion était complet, avec 189 personnes : 35 de nos seigneurs les malades, 49 bénévoles et 105 pèlerins. La présence du cardinal Dominik Duka a été un grand honneur pour tous.",
   "2018": "Le 60e pèlerinage de l’Ordre a eu lieu du 3 au 7 mai 2018. L’avion était de nouveau complet, avec 189 pèlerins : 35 de nos seigneurs les malades, pris en charge par 58 bénévoles, et 99 pèlerins autonomes. Les pèlerins étaient accompagnés par deux diacres et 9 prêtres, dont l’évêque d’Ostrava-Opava, Mgr František Václav Lobkowicz, et son frère, l’abbé de Teplá, Filip Zdeněk Lobkowicz.",
-  "2019": "Le 61e pèlerinage de l’Ordre a eu lieu du 2 au 6 mai 2019. Il a réuni 192 pèlerins : 104 pèlerins logés à l’hôtel et 34 de nos seigneurs les malades, pris en charge par 54 bénévoles. Les pèlerins étaient accompagnés par 8 prêtres, dont l’évêque František Václav Lobkowicz et l’abbé Filip Zdeněk Lobkowicz."
+  "2019": "Le 61e pèlerinage de l’Ordre a eu lieu du 2 au 6 mai 2019. Il a réuni 192 pèlerins : 104 pèlerins logés à l’hôtel et 34 de nos seigneurs les malades, pris en charge par 54 bénévoles. Les pèlerins étaient accompagnés par 8 prêtres, dont l’évêque František Václav Lobkowicz et l’abbé Filip Zdeněk Lobkowicz.",
+  "2026": "Le 65e pèlerinage de l’Ordre a eu lieu du 30 avril au 4 mai 2026. Photo de groupe des malades, de l’équipe, des pèlerins et des prêtres devant la basilique du Rosaire."
  },
  "galleryTitle": "Lourdes {year}",
  "fields": {

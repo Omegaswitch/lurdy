@@ -536,6 +536,9 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .g-item h2{margin-bottom:var(--s3)}
 .g-item p{margin:0;max-width:62ch}
 .g-photo{display:block;overflow:hidden;background:var(--grey)}
+.g-soon{display:grid;place-content:center;justify-items:center;gap:6px;aspect-ratio:128/81;background:var(--grey);border:1px dashed #c9c9c9;color:var(--muted)}
+.g-soon span{font:500 2.4rem/1 var(--display);color:#b9b9b9}
+.g-soon small{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
 .g-photo img{width:100%;transition:transform 600ms var(--ease)}
 @media (hover:hover){.g-photo:hover img{transform:scale(1.03)}}
 /* application form */

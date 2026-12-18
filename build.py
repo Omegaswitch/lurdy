@@ -58,9 +58,10 @@ def image_size(rel_url):
 
 
 def photo(name, alt, sizes="100vw", eager=False, cls=""):
-    """/media/<name>-800.webp plus the 1600 px version when it exists."""
-    src, small, big = (f"/media/{name}-{w}.webp" for w in (800, 480, 1600))
-    srcset = f' srcset="{small} 480w, {src} 800w' + (f', {big} 1600w' if (STATIC / big.lstrip("/")).exists() else "") + f'" sizes="{esc(sizes)}"'
+    """/media/<name>-800.webp plus the larger versions (1280, 1600 px) when they exist."""
+    src, small = (f"/media/{name}-{w}.webp" for w in (800, 480))
+    bigger = "".join(f", /media/{name}-{w}.webp {w}w" for w in (1280, 1600) if (STATIC / f"media/{name}-{w}.webp").exists())
+    srcset = f' srcset="{small} 480w, {src} 800w{bigger}" sizes="{esc(sizes)}"'
     w, h = image_size(src)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return f'<img class="ph-img {cls}" src="{src}"{srcset} alt="{esc(alt)}" width="{w}" height="{h}" {load} decoding="async">'
@@ -429,7 +430,7 @@ def render_home(lang):
 </div></section>
 
 <section class="band band-grey" aria-labelledby="last-title"><div class="wrap split split--media">
- <figure class="last-figure">{photo('2019', u['lastAlt'], sizes='(min-width: 961px) 50vw, 100vw')}</figure>
+ <figure class="last-figure">{photo(last['image'].rsplit('/', 1)[-1], u['lastAlt'], sizes='(min-width: 961px) 50vw, 100vw')}</figure>
  <div><h2 id="last-title" class="display-m">{esc(fill(u['lastTitle'], n=last['number']))}</h2>
   <p>{esc(fill(u['lastText'], dates=date_span(last['start'], last['end'], lang)))}</p>
   <p><a class="link-strong" href="{url_of('fotogalerie', lang)}">{esc(u['galleryLink'])}</a></p></div>
@@ -506,11 +507,17 @@ def render_faq(lang):
 
 
 def render_gallery(lang):
-    g = L[lang]["gallery"]
-    items = "".join(f"""<li class="g-item" id="lurdy-{y}">
- <a class="g-photo" href="/media/{y}-{1600 if (STATIC / f'media/{y}-1600.webp').exists() else 800}.webp">{photo(y, fill(L[lang]['galleryTitle'], year=y), sizes='(min-width: 961px) 420px, calc(100vw - 32px)', eager=y == SITE['gallery'][0])}</a>
- <div><h2 class="display-s">{esc(fill(L[lang]['galleryTitle'], year=y))}</h2><p>{esc(g[y])}</p></div>
-</li>""" for y in SITE["gallery"])
+    g, u = L[lang]["gallery"], L[lang]["ui"]
+    def item(y):
+        title = esc(fill(L[lang]['galleryTitle'], year=y))
+        if not (STATIC / f"media/{y}-800.webp").exists():  # a year waiting for its photos and report
+            return (f'<li class="g-item g-item--soon" id="lurdy-{y}"><div class="g-photo g-soon" aria-hidden="true"><span>{y}</span>'
+                    f'<small>{esc(u["galleryPhotoSoon"])}</small></div><div><h2 class="display-s">{title}</h2><p>{esc(g.get(y) or u["galleryPending"])}</p></div></li>')
+        big = next(w for w in (1600, 1280, 800) if (STATIC / f"media/{y}-{w}.webp").exists())
+        img = photo(y, fill(L[lang]['galleryTitle'], year=y), sizes='(min-width: 961px) 420px, calc(100vw - 32px)', eager=y == SITE['gallery'][0])
+        return (f'<li class="g-item" id="lurdy-{y}"><a class="g-photo" href="/media/{y}-{big}.webp">{img}</a>'
+                f'<div><h2 class="display-s">{title}</h2><p>{esc(g.get(y) or u["galleryPending"])}</p></div></li>')
+    items = "".join(item(y) for y in SITE["gallery"])
     return page("fotogalerie", lang, f'<ol class="gallery">{items}</ol>', lead=g["lead"], image="/media/2019-1600.webp")
 
 

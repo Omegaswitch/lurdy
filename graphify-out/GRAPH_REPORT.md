@@ -1,17 +1,17 @@
-# Graph Report - lurdy  (2026-12-10)
+# Graph Report - lurdy  (2026-12-18)
 
 ## Corpus Check
-- 192 files · ~164,042 words
+- 192 files · ~164,312 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 40 file(s) not represented in the graph (top: .woff2 24, (none) 5, .example 2)
 
 ## Summary
-- 1519 nodes · 3434 edges · 103 communities (67 shown, 36 thin omitted)
+- 1520 nodes · 3435 edges · 106 communities (69 shown, 37 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 44 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e6563f5e`
+- Built from commit: `5df20442`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -47,7 +47,7 @@
 - i18n.ts
 - C. Feature prioritisation
 - Mobile / web app (`platform/app`, Expo)
-- Project status
+- STATUS.md
 - Aplikace pro tým – skenování, nástupy, služba
 - platform/package.json
 - B. Product requirements
@@ -60,7 +60,7 @@
 - expo-crypto
 - app/tsconfig.json
 - expo-font@~58.0.8
-- Audit of the whole platform — 2026-10-19
+- check.py
 - shared/tsconfig.json
 - 20261023110000_register_hardening.sql
 - code-login/index.ts
@@ -79,7 +79,7 @@
 - public.participants
 - src/index.ts
 - Notice
-- App Store and Google Play checklist
+- render_home
 - useReady
 - @expo-google-fonts/asap
 - Module
@@ -98,12 +98,15 @@
 - t
 - pnpm-workspace.yaml
 - Register.tsx
-- Edition.tsx
+- Communication.tsx
 - Administrace – návod pro organizátory
 - 20261023100000_registration_register.sql
 - lurdy.eu
 - Přihlášky z webu → Lourdes 2027
-- Applications.tsx
+- make_og.py
+- json
+- photo
+- serve
 
 ## God Nodes (most connected - your core abstractions)
 1. `friendlyError()` - 75 edges
@@ -118,21 +121,21 @@
 10. `useStore()` - 33 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Medium` --references--> `DuplicateIndex`  [INFERRED]
-  docs/audits/2026-10-19-audit.md → platform/shared/src/csv.ts
 - `Entities` --references--> `active()`  [INFERRED]
   docs/E-database.md → platform/shared/src/register.ts
+- `Medium` --references--> `DuplicateIndex`  [INFERRED]
+  docs/audits/2026-10-19-audit.md → platform/shared/src/csv.ts
 - `7. Changes made` --references--> `encryptedStorage()`  [INFERRED]
   docs/audits/2026-10-19-remediation.md → platform/shared/src/encryptedStorage.ts
-- `accept()` --calls--> `friendlyError()`  [EXTRACTED]
-  platform/admin/src/pages/Applications.tsx → platform/admin/src/errors.ts
-- `decline()` --calls--> `friendlyError()`  [EXTRACTED]
-  platform/admin/src/pages/Applications.tsx → platform/admin/src/errors.ts
+- `remove()` --calls--> `friendlyError()`  [EXTRACTED]
+  platform/admin/src/pages/Programme.tsx → platform/admin/src/errors.ts
+- `remove()` --calls--> `friendlyError()`  [EXTRACTED]
+  platform/admin/src/pages/Archive.tsx → platform/admin/src/errors.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (103 total, 36 thin omitted)
+## Communities (106 total, 37 thin omitted)
 
 ### Community 0 - "steps"
 Cohesion: 0.10
@@ -140,11 +143,11 @@ Nodes (24): runs-on, steps, jobs, database, platform, website, name, on (+16 mor
 
 ### Community 1 - "ui.tsx"
 Cohesion: 0.07
-Nodes (84): Account(), Badge(), useMaxBrightness(), Duty(), MyLeg, call(), Help(), Home() (+76 more)
+Nodes (85): Account(), Badge(), useMaxBrightness(), Duty(), MyLeg, call(), Help(), Home() (+77 more)
 
 ### Community 2 - "build.py"
-Cohesion: 0.05
-Nodes (45): build(), cart_box(), contact_card(), crumbs_html(), date_span(), day(), downloads(), facts() (+37 more)
+Cohesion: 0.18
+Nodes (16): build(), crumbs_html(), facts(), faq_list(), lang_switch(), layout(), lockup(), nav_html() (+8 more)
 
 ### Community 3 - "20261018211334_operations.sql"
 Cohesion: 0.08
@@ -156,11 +159,11 @@ Nodes (38): dependencies, @lurdy/shared@workspace:*, qrcode@1.5.4, react@19.3.0,
 
 ### Community 5 - "helpers.ts"
 Cohesion: 0.07
-Nodes (37): downloadTemplate(), devDependencies, @axe-core/playwright@4.11.0, @playwright/test@1.56.1, read-excel-file@9.3.10, @supabase/supabase-js@2.118.0, typescript@5.9.3, write-excel-file@4.1.1 (+29 more)
+Nodes (36): devDependencies, @axe-core/playwright@4.11.0, @playwright/test@1.56.1, read-excel-file@9.3.10, @supabase/supabase-js@2.118.0, typescript@5.9.3, write-excel-file@4.1.1, read-excel-file (+28 more)
 
 ### Community 6 - "friendlyError"
-Cohesion: 0.09
-Nodes (40): friendlyError(), Icon(), NotifyPanel(), add(), remove(), Announcements(), create(), publish() (+32 more)
+Cohesion: 0.10
+Nodes (30): friendlyError(), fmtStamp(), Application, Applications(), czDate(), Decide(), accept(), decline() (+22 more)
 
 ### Community 7 - "20261018211208_foundation.sql"
 Cohesion: 0.09
@@ -179,8 +182,8 @@ Cohesion: 0.11
 Nodes (19): dependencies, expo-camera@~58.0.10, expo-linking@~58.0.13, expo-router@~58.0.24, expo-secure-store@~58.0.2, @lurdy/shared@workspace:*, react-dom@19.3.0, react-native@0.88.0 (+11 more)
 
 ### Community 11 - "Programme.tsx"
-Cohesion: 0.15
-Nodes (25): fmtDay(), fmtTime(), fromLocalInput(), toLocalInput(), affected(), audienceLabel(), categories, Event (+17 more)
+Cohesion: 0.11
+Nodes (38): activeNow(), fmtDay(), fmtTime(), fromLocalInput(), toLocalInput(), must(), useLive(), Code (+30 more)
 
 ### Community 12 - "prihlaska.js"
 Cohesion: 0.06
@@ -197,10 +200,6 @@ Nodes (15): 10. Night shifts, meal service, cleaning (doc 2), 11. Team meals and
 ### Community 15 - "D. Architecture decision record"
 Cohesion: 0.12
 Nodes (16): ADR-10 Brand — accepted, ADR-11 Sign-in by personal code — accepted (organisers' decision), ADR-12 Field app is big-button, edits happen on the web — accepted (organisers' decision), ADR-13 Map: Leaflet + OpenStreetMap as an Expo DOM component — accepted, ADR-1 Backend: Supabase (mandated) — accepted, ADR-2 Authorisation lives in the database — accepted, ADR-3 Medical data in a separate, unexposed schema — accepted, ADR-4 Two clients, one shared package — accepted (+8 more)
-
-### Community 16 - "ROADMAP.md"
-Cohesion: 0.18
-Nodes (3): I. Testing strategy, DPIA outline (to be completed by the data controller), Pilgrimage platform
 
 ### Community 17 - "shared/package.json"
 Cohesion: 0.13
@@ -258,9 +257,9 @@ Nodes (6): 1. Essential MVP — must exist before a pilot, 2. Operational releas
 Cohesion: 0.29
 Nodes (7): Account and privacy (every signed-in person), Admin dashboard (`platform/admin`, desktop web), G. Application navigation, Home — everyone, Medical (planned, Phase 7), Mobile / web app (`platform/app`, Expo), Team additions (any role)
 
-### Community 32 - "Project status"
-Cohesion: 0.33
-Nodes (6): Blockers, By area, Housekeeping on the development project, Open questions for the organisers, Project status, What works today (development project, fictional data)
+### Community 32 - "STATUS.md"
+Cohesion: 0.14
+Nodes (10): App Store and Google Play checklist, Before submission (organisers / store accounts), Done in the code, Blockers, By area, Housekeeping on the development project, Open questions for the organisers, Project status (+2 more)
 
 ### Community 33 - "Aplikace pro tým – skenování, nástupy, služba"
 Cohesion: 0.29
@@ -279,8 +278,8 @@ Cohesion: 0.33
 Nodes (6): E. Database architecture, Entities, Functions (RPC), Integrity and concurrency, Migration strategy, Schemas
 
 ### Community 37 - "Reports.tsx"
-Cohesion: 0.13
-Nodes (20): activeReg(), busSections, Care, Contact, Data, downloadCsv(), Ed, Event (+12 more)
+Cohesion: 0.11
+Nodes (23): Archive(), remove(), activeReg(), busSections, Care, Contact, Data, downloadCsv() (+15 more)
 
 ### Community 38 - "AGENTS.md"
 Cohesion: 0.33
@@ -291,8 +290,8 @@ Cohesion: 0.15
 Nodes (13): { defineConfig }, expoConfig, devDependencies, eslint@^9.39.5, eslint-config-expo@~58.0.4, @types/leaflet@^1.9.22, @types/react@~19.3.0, typescript@~6.0.3 (+5 more)
 
 ### Community 40 - "Archive.tsx"
-Cohesion: 0.07
-Nodes (51): RFC-4180, Archive(), exportCsv(), remove(), czDate(), download(), downloadTemplate(), fold() (+43 more)
+Cohesion: 0.05
+Nodes (59): RFC-4180, 1. Findings by severity, 2. Issues verified as not exploitable, 3. Database and security assessment, 4. UI/UX and accessibility assessment, 5. Test coverage and limitations, 6. Prioritised recommendations, 7. Changes made during the audit (+51 more)
 
 ### Community 41 - "Aplikace Pouť do Lurd – návod pro poutníky a nemocné"
 Cohesion: 0.40
@@ -302,9 +301,9 @@ Nodes (4): Aplikace Pouť do Lurd – návod pro poutníky a nemocné, Co v apli
 Cohesion: 0.40
 Nodes (4): compilerOptions, strict, extends, expo/tsconfig.base
 
-### Community 45 - "Audit of the whole platform — 2026-10-19"
+### Community 45 - "check.py"
 Cohesion: 0.17
-Nodes (12): 1. Findings by severity, 2. Issues verified as not exploitable, 3. Database and security assessment, 4. UI/UX and accessibility assessment, 5. Test coverage and limitations, 6. Prioritised recommendations, 7. Changes made during the audit, Audit of the whole platform — 2026-10-19 (+4 more)
+Nodes (4): main(), Page, redirect_sources(), resolves()
 
 ### Community 46 - "shared/tsconfig.json"
 Cohesion: 0.50
@@ -343,20 +342,20 @@ Cohesion: 0.10
 Nodes (30): b_facility, public.participants, public.transport_legs, credentials_one_active, public.credentials, public.issue_credential(), public.my_digital_credential(), public.participant_card() (+22 more)
 
 ### Community 67 - "src/index.ts"
-Cohesion: 0.10
-Nodes (23): Announcement, audienceOptions, Contact, Decision, Existing, blank, categories, Form (+15 more)
+Cohesion: 0.09
+Nodes (25): AiPrompt(), Decision, downloadTemplate(), Existing, exportParticipants(), ImportPanel(), run(), blank (+17 more)
 
 ### Community 68 - "Notice"
-Cohesion: 0.13
-Nodes (26): App(), CodeExpiryNotice(), routes, Shell(), useHashPath(), Notice(), CodeLogin(), submit() (+18 more)
+Cohesion: 0.15
+Nodes (26): App(), CodeExpiryNotice(), routes, Shell(), useHashPath(), Notice(), Edition(), CodeLogin() (+18 more)
 
-### Community 69 - "App Store and Google Play checklist"
-Cohesion: 0.50
-Nodes (3): App Store and Google Play checklist, Before submission (organisers / store accounts), Done in the code
+### Community 69 - "render_home"
+Cohesion: 0.23
+Nodes (10): contact_card(), date_span(), day(), downloads(), fill(), reg_html(), render_form_page(), render_home() (+2 more)
 
 ### Community 70 - "useReady"
-Cohesion: 0.15
-Nodes (26): activeNow(), fullName(), must(), useLive(), Accommodation(), Affecting, Facility, fold() (+18 more)
+Cohesion: 0.14
+Nodes (26): fullName(), Icon(), affected(), Accommodation(), Affecting, Facility, FacilityForm(), remove() (+18 more)
 
 ### Community 72 - "Module"
 Cohesion: 0.06
@@ -375,16 +374,16 @@ Cohesion: 0.50
 Nodes (3): c, newsecret, qr
 
 ### Community 89 - "t"
-Cohesion: 0.12
-Nodes (22): FacilityForm(), remove(), save(), RoomForm(), save(), Badge(), Badges(), activate() (+14 more)
+Cohesion: 0.14
+Nodes (18): Badge(), Badges(), activate(), discard(), print(), saveConfig(), Batch, batchKey() (+10 more)
 
 ### Community 92 - "Register.tsx"
-Cohesion: 0.11
-Nodes (32): capFields, Check(), Detail(), Details(), letterLabel, Ov, Private, regDate() (+24 more)
+Cohesion: 0.09
+Nodes (43): AddPerson(), add(), Capacities(), save(), capFields, Check(), czk(), Detail() (+35 more)
 
-### Community 93 - "Edition.tsx"
-Cohesion: 0.36
-Nodes (7): Code, Edition(), save(), EventCodes(), add(), endNow(), randomEventCode()
+### Community 93 - "Communication.tsx"
+Cohesion: 0.22
+Nodes (9): Announcement, audienceOptions, Communication(), Contact, Contacts(), add(), remove(), key() (+1 more)
 
 ### Community 94 - "Administrace – návod pro organizátory"
 Cohesion: 0.33
@@ -398,20 +397,32 @@ Nodes (14): applications_edition, applications_participant, public.accept_applic
 Cohesion: 0.50
 Nodes (4): Content, Hosting, lurdy.eu, Online applications (`api/prihlaska.js`)
 
-### Community 100 - "Applications.tsx"
-Cohesion: 0.15
-Nodes (13): fmtStamp(), Application, czDate(), Decide(), accept(), decline(), Decided(), remove() (+5 more)
+### Community 100 - "make_og.py"
+Cohesion: 0.33
+Nodes (3): card(), email_logo(), main()
+
+### Community 101 - "json"
+Cohesion: 0.25
+Nodes (4): cart_box(), field_html(), form_html(), tip()
+
+### Community 104 - "photo"
+Cohesion: 0.29
+Nodes (4): image_size(), photo(), render_gallery(), item()
+
+### Community 105 - "serve"
+Cohesion: 0.60
+Nodes (5): serve(), do_GET(), do_POST(), end_headers(), guess_type()
 
 ## Knowledge Gaps
 - **10 isolated node(s):** `PGDATABASE`, `PGHOST`, `PGPORT`, `PGUSER`, `../tsconfig.base.json` (+5 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 560 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **36 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `active()` connect `Register.tsx` to `E. Database architecture`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **Are the 12 inferred relationships involving `Module()` (e.g. with `ac()` and `$b()`) actually correct?**
   _`Module()` has 12 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PGDATABASE`, `PGHOST`, `PGPORT` to the rest of the system?**
@@ -419,8 +430,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.09666666666666666 - nodes in this community are weakly interconnected._
 - **Why does `E. Database architecture` connect `E. Database architecture` to `ROADMAP.md`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **Should `ui.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.07429443173150267 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07235484821691718 - nodes in this community are weakly interconnected._
 - **Why does `Entities` connect `E. Database architecture` to `Register.tsx`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
