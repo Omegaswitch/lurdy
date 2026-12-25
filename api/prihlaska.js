@@ -194,16 +194,16 @@ module.exports = async (req, res) => {
   for (const [g, label, v] of rows) {
     if (g !== group) {
       group = g;
-      table += `<tr><td colspan="2" style="padding:18px 0 6px;font:600 13px Asap,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#e31818">${esc(g || formTitle)}</td></tr>`;
+      table += `<tr><td colspan="2" style="padding:18px 0 6px;font:700 15px ${MAIL.FONT};letter-spacing:.04em;text-transform:uppercase;color:#e31818">${esc(g || formTitle)}</td></tr>`;
       text += `\n== ${g || formTitle} ==\n`;
     }
-    table += `<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #e2e2e2;font:14px Asap,Arial,sans-serif;color:#5f5f5f;vertical-align:top;width:38%">${esc(label)}</td>` +
-      `<td style="padding:6px 0;border-bottom:1px solid #e2e2e2;font:15px/1.5 Asap,Arial,sans-serif;color:#111;white-space:pre-wrap">${esc(v || "–")}</td></tr>`;
+    table += `<tr><td style="padding:6px 12px 6px 0;border-bottom:1px solid #e2e2e2;font:16px ${MAIL.FONT};color:#5f5f5f;vertical-align:top;width:38%">${esc(label)}</td>` +
+      `<td style="padding:6px 0;border-bottom:1px solid #e2e2e2;font:17px/1.45 ${MAIL.FONT};color:#111;white-space:pre-wrap">${esc(v || "–")}</td></tr>`;
     text += `${label}: ${v || "–"}\n`;
   }
   if (attached.length) {
-    table += `<tr><td colspan="2" style="padding:18px 0 6px;font:600 13px Asap,Arial,sans-serif;text-transform:uppercase;color:#e31818">${esc(CS.fields.attachments)}</td></tr>` +
-      `<tr><td colspan="2" style="font:14px/1.6 Asap,Arial,sans-serif">${attached.map((a) => esc(a.filename)).join("<br>")}</td></tr>`;
+    table += `<tr><td colspan="2" style="padding:18px 0 6px;font:700 15px ${MAIL.FONT};text-transform:uppercase;color:#e31818">${esc(CS.fields.attachments)}</td></tr>` +
+      `<tr><td colspan="2" style="font:16px/1.5 ${MAIL.FONT}">${attached.map((a) => esc(a.filename)).join("<br>")}</td></tr>`;
     text += `\n== ${CS.fields.attachments} ==\n${attached.map((a) => a.filename).join("\n")}\n`;
   }
   const [filed, sheet] = await Promise.all([intake(form, lang, body), sheets(form, lang, name, sent, rows, attached)]);
@@ -237,7 +237,7 @@ module.exports = async (req, res) => {
         body: MAIL.p("Na webu pouti přišla nová přihláška. Čeká v administraci na posouzení.") +
           MAIL.rows([["Jméno", name], ["Přihláška", formTitle], ["Odesláno", sent]]) +
           MAIL.button(`${ADMIN_URL}/#/prihlasky`, "Otevřít Přihlášky") +
-          MAIL.p(`<span style="font-size:14px;color:#5f5f5f">Celá přihláška (i se zdravotními údaji a přílohami) šla jen na adresu přihlášek, ne v tomto upozornění.</span>`),
+          MAIL.p(`<span style="font-size:16px;color:#5f5f5f">Celá přihláška (i se zdravotními údaji a přílohami) šla jen na adresu přihlášek, ne v tomto upozornění.</span>`),
         footer: `Toto upozornění dostáváte, protože vás správce pouti zařadil mezi příjemce upozornění na nové přihlášky.` }),
       attachments: [MAIL.logo("cs")] }).catch((e) => console.error(e.message)));
   }
