@@ -81,7 +81,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=2592000"
+          "value": "public, max-age=86400, stale-while-revalidate=2592000"
         }
       ]
     },
@@ -90,7 +90,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=2592000"
+          "value": "public, max-age=86400, stale-while-revalidate=2592000"
         }
       ]
     },
@@ -126,15 +126,6 @@
         {
           "key": "Service-Worker-Allowed",
           "value": "/"
-        }
-      ]
-    },
-    {
-      "source": "/",
-      "headers": [
-        {
-          "key": "Clear-Site-Data",
-          "value": "\"cache\""
         }
       ]
     }
