@@ -455,9 +455,8 @@ def render_home(lang):
 
 def render_section(key, lang):
     t, kw = L[lang], facts(lang)
-    inner = f'<div class="prose">{fill(t["pages"][key]["body"], **kw)}</div>'
-    if key == "ucast":
-        inner += f'<h2>{esc(t["ui"]["contactTitle"])}</h2>' + contact_card(lang)
+    contact = f'<h2>{esc(t["ui"]["contactTitle"])}</h2>{contact_card(lang)}' if key == "ucast" else ""
+    inner = f'<div class="prose">{fill(t["pages"][key]["body"], **kw)}{contact}</div>'
     if key == "prihlasky":
         # read first (the steps, the consent), then choose the form: big cards, each with a big button. A form not open
         # yet has a quiet button saying from when; site.js swaps in the real one on that day.
