@@ -115,7 +115,7 @@
   "sendError": "Le formulaire n’a pas pu être envoyé. Vérifiez votre connexion internet et réessayez.",
   "source": "Code source",
   "removeFile": "Retirer",
-  "draftNote": "Votre formulaire est enregistré au fur et à mesure, uniquement dans ce navigateur, pour que vous ne le perdiez pas ; il est effacé après l’envoi. Les pièces jointes ne sont pas enregistrées.",
+  "draftNote": "Un formulaire commencé reste uniquement dans ce navigateur, sans les pièces jointes.",
   "draftClear": "Effacer le formulaire",
   "chooseFiles": "Choisir des fichiers",
   "errorServer": "Le formulaire n’a pas pu être envoyé à cause d’un problème technique. Vos données restent enregistrées dans votre navigateur ; réessayez dans un moment ou envoyez le formulaire par e-mail à lurdy@lurdy.eu.",
@@ -172,7 +172,7 @@
   "gateLabel": "Mot de passe",
   "gateGo": "Continuer",
   "codeWrong": "Le mot de passe n’est pas correct. Vérifiez-le ou écrivez à lurdy@lurdy.eu.",
-  "galleryPending": "Les photos et un court récit de ce pèlerinage seront bientôt ajoutés.",
+  "galleryPending": "Les photos et un court récit de ce pèlerinage seront bientôt ajoutés."
  },
  "nav": [
   "ucast",
@@ -190,13 +190,13 @@
    "url": "/fr/participer/",
    "title": "Participer",
    "description": "Comment s’inscrire au pèlerinage de l’Ordre à Lourdes, comment payer et comment communiquer avec nous.",
-   "body": "<p class=\"lead\">Si ces informations vous intéressent et que vous souhaitez participer au pèlerinage avec nous, voici comment procéder :</p><ol class=\"steps\"><li><b>Envoyez votre inscription</b><span>Choisissez le formulaire correspondant à votre groupe sur la page <a href=\"{prihlasky}\">Inscriptions</a>.</span></li><li><b>Attendez notre réponse</b><span>Vous serez informé(e) de votre admission au pèlerinage et recevrez une référence de paiement personnelle (symbole variable).</span></li><li><b>Réglez les frais du pèlerinage</b><span>Sur le compte n° {account} (IBAN {iban}), en indiquant la référence de paiement qui vous a été attribuée.</span></li><li><b>Consignes pratiques</b><span>Vous recevrez en temps utile d’autres informations sur le départ et le déroulement du pèlerinage.</span></li></ol><p>Si vous souhaitez participer au pèlerinage, envoyez votre formulaire rempli sans attendre. Il peut malgré tout arriver que toutes les places soient déjà prises et que nous ne puissions pas accepter votre inscription. Croyez bien que ce n’est pas de la mauvaise volonté de notre part et que nous faisons tout notre possible pour satisfaire le plus grand nombre de demandes. Merci d’attendre que nous vous envoyions un message ou que nous vous contactions.</p><h2>Consignes pratiques</h2><p>Forts de l’expérience des années précédentes et compte tenu de l’ampleur du travail que représente l’organisation du pèlerinage, nous avons dû prendre les mesures suivantes :</p><ul><li>nous n’envoyons pas les formulaires d’inscription par la poste ; ils peuvent être téléchargés sur ce site ou remplis en ligne,</li><li>envoyez vos formulaires remplis par e-mail à <a href=\"mailto:{email}\">{email}</a> ou par la poste à l’adresse {post} ; inscrivez lisiblement « Lurdy » sur l’enveloppe,</li><li>nous vous enverrons toutes les autres informations par e-mail,</li><li>merci de ne pas téléphoner aux bureaux du Grand Prieuré de Bohême ni de Maltézská pomoc : aucun d’eux ne participe à l’organisation du pèlerinage ni ne peut fournir d’informations détaillées,</li><li>pour nous contacter, utilisez exclusivement l’adresse <a href=\"mailto:{email}\">{email}</a>.</li></ul><p>Nous comprenons que cela puisse compliquer les choses pour beaucoup d’entre vous, mais sans ces mesures, la situation deviendrait ingérable pour nous. N’hésitez pas à demander à vos amis ou à votre famille de vous aider pour les échanges par e-mail.</p>"
+   "body": "<p class=\"lead\">Si ces informations vous intéressent et que vous souhaitez participer au pèlerinage avec nous, voici comment procéder :</p><ol class=\"steps\"><li><b>Envoyez votre inscription</b><span>Choisissez le formulaire correspondant à votre groupe sur la page <a href=\"{prihlasky}\">Inscriptions</a>.</span></li><li><b>Attendez notre réponse</b><span>Vous serez informé(e) de votre admission au pèlerinage et recevrez une référence de paiement personnelle (symbole variable).</span></li><li><b>Réglez les frais du pèlerinage</b><span>Sur le compte n° {account} (IBAN {iban}), en indiquant la référence de paiement qui vous a été attribuée.</span></li><li><b>Consignes pratiques</b><span>Vous recevrez en temps utile d’autres informations sur le départ et le déroulement du pèlerinage.</span></li></ol><p>Si vous souhaitez participer au pèlerinage, envoyez votre formulaire rempli sans attendre. Il peut malgré tout arriver que toutes les places soient déjà prises et que nous ne puissions pas accepter votre inscription. Croyez bien que ce n’est pas de la mauvaise volonté de notre part et que nous faisons tout notre possible pour satisfaire le plus grand nombre de demandes. Merci d’attendre que nous vous envoyions un message ou que nous vous contactions.</p><h2>Consignes pratiques</h2><p>Forts de l’expérience des années précédentes et compte tenu de l’ampleur du travail que représente l’organisation du pèlerinage, nous avons dû prendre les mesures suivantes :</p><ul><li>nous n’envoyons pas les formulaires d’inscription par la poste ; ils peuvent être téléchargés sur ce site ou remplis en ligne,</li><li>envoyez vos formulaires remplis par e-mail à <a href=\"mailto:{email}\">{email}</a> ou par la poste à l’adresse {post} ; inscrivez lisiblement « Lurdy » sur l’enveloppe,</li><li>nous vous enverrons toutes les autres informations par e-mail,</li><li>merci de ne pas téléphoner aux bureaux du Grand Prieuré de Bohême ni de Maltézská pomoc : aucun d’eux ne participe à l’organisation du pèlerinage ni ne peut fournir d’informations détaillées.</li></ul><p>Nous comprenons que cela puisse compliquer les choses pour beaucoup d’entre vous, mais sans ces mesures, la situation deviendrait ingérable pour nous. N’hésitez pas à demander à vos amis ou à votre famille de vous aider pour les échanges par e-mail.</p>"
   },
   "prihlasky": {
    "url": "/fr/inscriptions/",
    "title": "Inscriptions",
    "description": "Formulaires d’inscription au pèlerinage de l’Ordre à Lourdes pour les malades, les pèlerins et les membres de l’équipe.",
-   "body": "<p class=\"lead\">Pour vous inscrire au pèlerinage, voici comment procéder :</p><ol class=\"steps\"><li><b>Remplissez le formulaire</b><span>Remplissez-le en ligne, ou bien téléchargez-le et envoyez-le par e-mail ou par la poste.</span></li><li><b>Attendez notre réponse</b><span>Nous vous enverrons dès que possible des informations détaillées sur le paiement, la date de départ et la suite du déroulement.</span></li></ol><h2>Consentement au traitement des données personnelles</h2><p>En vous inscrivant au pèlerinage, vous acceptez que Maltézský nadační fond LOURDES traite, en vue de l’organisation du pèlerinage, les données personnelles indiquées dans votre inscription, y compris les données relatives à votre état de santé et aux soins dont vous avez besoin. Après le pèlerinage, les données personnelles ne peuvent être traitées qu’à des fins statistiques et d’archivage. Vous trouverez plus de détails dans la <a href=\"{privacy}\">politique de confidentialité</a>.</p><p>En envoyant votre inscription, vous déclarez être conscient(e) que des informations fausses ou incomplètes sur votre état de santé peuvent entraîner des complications ou mettre votre vie en danger, et vous en assumez l’entière responsabilité.</p>"
+   "body": "<p class=\"lead\">Pour vous inscrire au pèlerinage, voici comment procéder :</p><ol class=\"steps\"><li><b>Remplissez le formulaire</b><span>En ligne, ou bien téléchargez-le et envoyez-le par e-mail ou par la poste.</span></li><li><b>Attendez notre réponse</b><span>Nous vous enverrons dès que possible des informations détaillées sur le paiement, la date de départ et la suite du déroulement.</span></li></ol><h2>Consentement au traitement des données personnelles</h2><p>En vous inscrivant au pèlerinage, vous acceptez que Maltézský nadační fond LOURDES traite, en vue de l’organisation du pèlerinage, les données personnelles indiquées dans votre inscription, y compris les données relatives à votre état de santé et aux soins dont vous avez besoin. Après le pèlerinage, les données personnelles ne peuvent être traitées qu’à des fins statistiques et d’archivage. Vous trouverez plus de détails dans la <a href=\"{privacy}\">politique de confidentialité</a>.</p><p>En envoyant votre inscription, vous déclarez être conscient(e) que des informations fausses ou incomplètes sur votre état de santé peuvent entraîner des complications ou mettre votre vie en danger, et vous en assumez l’entière responsabilité.</p>"
   },
   "nemocni": {
    "url": "/fr/inscriptions/malades/",
@@ -354,7 +354,7 @@
  "galleryTitle": "Lourdes {year}",
  "fields": {
   "relative": "Personne de la famille à contacter",
-  "health": "État de santé",
+  "health": "Décrivez votre état de santé",
   "doctor": "Médecin traitant",
   "other": "Autres informations",
   "name": "Prénom et nom",
@@ -367,9 +367,9 @@
   "mobile": "Portable",
   "times": "Combien de fois avez-vous déjà participé à notre pèlerinage ?",
   "years": "En quelles années ?",
-  "relname": "Prénom et nom",
-  "relphone": "Téléphone (fixe)",
-  "relmobile": "Portable",
+  "relname": "Prénom et nom de la personne à contacter",
+  "relphone": "Téléphone fixe de la personne à contacter",
+  "relmobile": "Portable de la personne à contacter",
   "disability": "Degré de handicap (carte tchèque TP / ZTP / ZTP/P) et mobilité",
   "otherlimit": "Autre limitation",
   "diagnoses": "Diagnostics",
@@ -448,13 +448,13 @@
   "gp_first": "Prénom du médecin",
   "gp_last": "Nom du médecin",
   "gp_address": "Adresse du cabinet avec code postal",
-  "gp_phone": "Téléphone",
-  "gp_email": "E-mail",
-  "rel_first": "Prénom",
-  "rel_last": "Nom",
-  "rel_address": "Adresse avec code postal",
-  "rel_phone": "Téléphone",
-  "rel_email": "E-mail",
+  "gp_phone": "Téléphone du médecin",
+  "gp_email": "E-mail du médecin",
+  "rel_first": "Prénom de la personne à contacter",
+  "rel_last": "Nom de la personne à contacter",
+  "rel_address": "Adresse de la personne à contacter, avec code postal",
+  "rel_phone": "Téléphone de la personne à contacter",
+  "rel_email": "E-mail de la personne à contacter",
   "escort": "Un membre de votre famille ou un autre accompagnant voyage-t-il avec vous ? Qui ?",
   "g_subsidy": "Paiement du pèlerinage",
   "subsidy": "Comment réglerez-vous le prix du pèlerinage ?",

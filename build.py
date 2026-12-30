@@ -285,7 +285,7 @@ def contact_card(lang):
     return f"""<dl class="contact-card">
  <div><dt>{esc(u['email'])}</dt><dd><a href="mailto:{c['email']}">{c['email']}</a></dd></div>
  <div><dt>{esc(u['post'])}</dt><dd>{'<br>'.join(esc(x) for x in c['post'])}</dd></div>
-</dl><p class="small">{esc(u['contactNote'])}</p>"""
+</dl>"""
 
 
 def downloads(lang):
@@ -444,7 +444,7 @@ def render_home(lang):
 <section class="band band-candles" aria-labelledby="org-title"><div class="wrap split">
  <div class="split-head"><h2 id="org-title" class="display-m">{esc(u['organiserTitle'])}</h2><p>{esc(u['organiserText'])}</p></div>
  <div class="org-cols">
-  <div><h3 class="display-s">{esc(u['contactTitle'])}</h3>{contact_card(lang)}</div>
+  <div><h3 class="display-s">{esc(u['contactTitle'])}</h3>{contact_card(lang)}<p class="small">{esc(u['contactNote'])}</p></div>
   <div><h3 class="display-s">{esc(u['docsTitle'])}</h3>{downloads(lang)}<h3 class="display-s">{esc(u['linksTitle'])}</h3><ul class="plain-links">{links}</ul></div>
  </div>
 </div></section>

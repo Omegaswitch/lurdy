@@ -115,7 +115,7 @@
   "sendError": "Přihlášku se nepodařilo odeslat. Zkontrolujte připojení k internetu a zkuste to znovu.",
   "source": "Zdrojový kód",
   "removeFile": "Odebrat",
-  "draftNote": "Rozpracovaná přihláška se průběžně ukládá jen v tomto prohlížeči, abyste o ni nepřišli; po odeslání se smaže. Přílohy se neukládají.",
+  "draftNote": "Rozepsaná přihláška zůstává jen v tomto prohlížeči, bez příloh.",
   "draftClear": "Smazat vyplněné údaje",
   "chooseFiles": "Vybrat soubory",
   "errorServer": "Přihlášku se kvůli technické chybě nepodařilo odeslat. Vyplněné údaje zůstaly uložené ve vašem prohlížeči; zkuste to prosím za chvíli znovu, nebo pošlete přihlášku e-mailem na lurdy@lurdy.eu.",
@@ -172,7 +172,7 @@
   "gateLabel": "Heslo",
   "gateGo": "Pokračovat",
   "codeWrong": "Heslo není správné. Zkontrolujte ho prosím, nebo napište na lurdy@lurdy.eu.",
-  "galleryPending": "Fotografie a zprávu z této pouti doplníme.",
+  "galleryPending": "Fotografie a zprávu z této pouti doplníme."
  },
  "nav": [
   "ucast",
@@ -190,13 +190,13 @@
    "url": "/zajemci-o-ucast/",
    "title": "Zájemci o účast",
    "description": "Jak se přihlásit na řádovou pouť do Lurd, jak zaplatit a jak s námi komunikovat.",
-   "body": "<p class=\"lead\">Pokud vás informace zaujaly a chtěli byste se pouti zúčastnit s námi, postupujte prosím takto:</p><ol class=\"steps\"><li><b>Pošlete přihlášku</b><span>Vyberte si přihlášku podle své skupiny na stránce <a href=\"{prihlasky}\">Přihlášky</a>.</span></li><li><b>Vyčkejte na vyrozumění</b><span>Dostanete zprávu o svém zařazení na pouť a s ní osobní variabilní symbol.</span></li><li><b>Uhraďte náklady na pouť</b><span>Na účet č. {account} (IBAN {iban}) s přiděleným variabilním symbolem.</span></li><li><b>Organizační pokyny</b><span>Včas dostanete další informace o odletu a průběhu pouti.</span></li></ol><p>Pokud se chcete pouti zúčastnit, pošlete vyplněnou přihlášku obratem. I tak se může stát, že kapacita už bude naplněna a vaši přihlášku nebudeme moci přijmout. Věřte prosím, že to neděláme ze zlé vůle a že děláme maximum, abychom vyhověli co největšímu počtu zájemců. Vyčkejte prosím, až vám pošleme zprávu nebo se vám sami ozveme.</p><h2>Organizační pokyny</h2><p>Na základě zkušeností z předchozích ročníků a vzhledem k rozsahu práce, kterou organizace pouti přináší, jsme museli přijmout tato opatření:</p><ul><li>přihlášky nezasíláme poštou, jsou ke stažení na tomto webu nebo je lze vyplnit online,</li><li>vyplněné přihlášky posílejte na e-mail <a href=\"mailto:{email}\">{email}</a> nebo poštou na adresu {post}; obálku viditelně označte nápisem „Lurdy“,</li><li>veškeré další informace vám pošleme e-mailem,</li><li>netelefonujte prosím do kanceláře Českého velkopřevorství ani Maltézské pomoci, žádná z nich na organizaci pouti nepracuje a podrobné informace neposkytne,</li><li>ke kontaktu používejte výhradně e-mail <a href=\"mailto:{email}\">{email}</a>.</li></ul><p>Chápeme, že to může mnohým z vás přinést nesnáze, ale bez těchto opatření by pro nás byla situace nezvladatelná. Požádejte prosím přátele nebo rodinu, aby vám s elektronickou komunikací pomohli.</p>"
+   "body": "<p class=\"lead\">Pokud vás informace zaujaly a chtěli byste se pouti zúčastnit s námi, postupujte prosím takto:</p><ol class=\"steps\"><li><b>Pošlete přihlášku</b><span>Vyberte si přihlášku podle své skupiny na stránce <a href=\"{prihlasky}\">Přihlášky</a>.</span></li><li><b>Vyčkejte na vyrozumění</b><span>Dostanete zprávu o svém zařazení na pouť a s ní osobní variabilní symbol.</span></li><li><b>Uhraďte náklady na pouť</b><span>Na účet č. {account} (IBAN {iban}) s přiděleným variabilním symbolem.</span></li><li><b>Organizační pokyny</b><span>Včas dostanete další informace o odletu a průběhu pouti.</span></li></ol><p>Pokud se chcete pouti zúčastnit, pošlete vyplněnou přihlášku obratem. I tak se může stát, že kapacita už bude naplněna a vaši přihlášku nebudeme moci přijmout. Věřte prosím, že to neděláme ze zlé vůle a že děláme maximum, abychom vyhověli co největšímu počtu zájemců. Vyčkejte prosím, až vám pošleme zprávu nebo se vám sami ozveme.</p><h2>Organizační pokyny</h2><p>Na základě zkušeností z předchozích ročníků a vzhledem k rozsahu práce, kterou organizace pouti přináší, jsme museli přijmout tato opatření:</p><ul><li>přihlášky nezasíláme poštou, jsou ke stažení na tomto webu nebo je lze vyplnit online,</li><li>vyplněné přihlášky posílejte na e-mail <a href=\"mailto:{email}\">{email}</a> nebo poštou na adresu {post}; obálku viditelně označte nápisem „Lurdy“,</li><li>veškeré další informace vám pošleme e-mailem,</li><li>netelefonujte prosím do kanceláře Českého velkopřevorství ani Maltézské pomoci, žádná z nich na organizaci pouti nepracuje a podrobné informace neposkytne.</li></ul><p>Chápeme, že to může mnohým z vás přinést nesnáze, ale bez těchto opatření by pro nás byla situace nezvladatelná. Požádejte prosím přátele nebo rodinu, aby vám s elektronickou komunikací pomohli.</p>"
   },
   "prihlasky": {
    "url": "/prihlasky/",
    "title": "Přihlášky",
    "description": "Přihlášky na řádovou pouť do Lurd pro nemocné, poutníky a členy týmu.",
-   "body": "<p class=\"lead\">Pro přihlášení na pouť postupujte prosím takto:</p><ol class=\"steps\"><li><b>Vyplňte přihlášku</b><span>Vyplňte ji online, nebo si ji stáhněte a pošlete e-mailem či poštou.</span></li><li><b>Vyčkejte na odpověď</b><span>Co nejdříve vám pošleme podrobné informace o platbě, termínu odjezdu a dalším průběhu.</span></li></ol><h2>Souhlas se zpracováním osobních údajů</h2><p>Přihlášením na pouť souhlasíte, aby Maltézský nadační fond LOURDES za účelem pořádání pouti zpracoval vaše osobní údaje uvedené v přihlášce, včetně údajů o zdravotním stavu a zdravotní péči. Po skončení pouti mohou být osobní údaje zpracovávány jen pro statistické a archivní účely. Podrobnosti najdete v <a href=\"{privacy}\">zásadách ochrany osobních údajů</a>.</p><p>Podáním přihlášky prohlašujete, že jste si vědomi, že nepravdivě nebo neúplně uvedené údaje o zdravotním stavu mohou být příčinou komplikací nebo ohrožení života, a berete za to plnou odpovědnost.</p>"
+   "body": "<p class=\"lead\">Pro přihlášení na pouť postupujte prosím takto:</p><ol class=\"steps\"><li><b>Vyplňte přihlášku</b><span>Buď online, nebo si ji stáhněte a pošlete e-mailem či poštou.</span></li><li><b>Vyčkejte na odpověď</b><span>Co nejdříve vám pošleme podrobné informace o platbě, termínu odjezdu a dalším průběhu.</span></li></ol><h2>Souhlas se zpracováním osobních údajů</h2><p>Přihlášením na pouť souhlasíte, aby Maltézský nadační fond LOURDES za účelem pořádání pouti zpracoval vaše osobní údaje uvedené v přihlášce, včetně údajů o zdravotním stavu a zdravotní péči. Po skončení pouti mohou být osobní údaje zpracovávány jen pro statistické a archivní účely. Podrobnosti najdete v <a href=\"{privacy}\">zásadách ochrany osobních údajů</a>.</p><p>Podáním přihlášky prohlašujete, že jste si vědomi, že nepravdivě nebo neúplně uvedené údaje o zdravotním stavu mohou být příčinou komplikací nebo ohrožení života, a berete za to plnou odpovědnost.</p>"
   },
   "nemocni": {
    "url": "/prihlasky/nemocni/",
@@ -354,7 +354,7 @@
  "galleryTitle": "Lurdy {year}",
  "fields": {
   "relative": "Kontakt na rodinného příslušníka",
-  "health": "Zdravotní stav",
+  "health": "Popište svůj zdravotní stav",
   "doctor": "Praktický lékař",
   "other": "Další údaje",
   "name": "Jméno a příjmení",
@@ -367,9 +367,9 @@
   "mobile": "Mobil",
   "times": "Kolikrát jste se už zúčastnili naší řádové pouti?",
   "years": "V kterých letech?",
-  "relname": "Jméno a příjmení",
-  "relphone": "Telefon (pevná linka)",
-  "relmobile": "Mobil",
+  "relname": "Jméno a příjmení kontaktní osoby",
+  "relphone": "Pevná linka kontaktní osoby",
+  "relmobile": "Mobil kontaktní osoby",
   "disability": "Stupeň postižení a pohyblivost",
   "otherlimit": "Jiné omezení",
   "diagnoses": "Diagnózy",
@@ -448,13 +448,13 @@
   "gp_first": "Jméno lékaře",
   "gp_last": "Příjmení lékaře",
   "gp_address": "Adresa ordinace včetně PSČ",
-  "gp_phone": "Telefon",
-  "gp_email": "E-mail",
-  "rel_first": "Jméno",
-  "rel_last": "Příjmení",
-  "rel_address": "Adresa včetně PSČ",
-  "rel_phone": "Telefon",
-  "rel_email": "E-mail",
+  "gp_phone": "Telefon lékaře",
+  "gp_email": "E-mail lékaře",
+  "rel_first": "Jméno kontaktní osoby",
+  "rel_last": "Příjmení kontaktní osoby",
+  "rel_address": "Adresa kontaktní osoby včetně PSČ",
+  "rel_phone": "Telefon kontaktní osoby",
+  "rel_email": "E-mail kontaktní osoby",
   "escort": "Cestuje s vámi rodinný příslušník nebo jiný doprovod? Kdo?",
   "g_subsidy": "Úhrada pouti",
   "subsidy": "Jak budete cenu pouti hradit?",

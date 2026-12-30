@@ -115,7 +115,7 @@
   "sendError": "Die Anmeldung konnte nicht gesendet werden. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
   "source": "Quellcode",
   "removeFile": "Entfernen",
-  "draftNote": "Ihre Anmeldung wird laufend nur in diesem Browser gespeichert, damit sie nicht verloren geht; nach dem Senden wird sie gelöscht. Anhänge werden nicht gespeichert.",
+  "draftNote": "Eine angefangene Anmeldung bleibt nur in diesem Browser, ohne Anhänge.",
   "draftClear": "Formular leeren",
   "chooseFiles": "Dateien auswählen",
   "errorServer": "Die Anmeldung konnte wegen eines technischen Problems nicht gesendet werden. Ihre Eingaben bleiben in Ihrem Browser gespeichert; bitte versuchen Sie es gleich noch einmal oder senden Sie die Anmeldung per E-Mail an lurdy@lurdy.eu.",
@@ -172,7 +172,7 @@
   "gateLabel": "Passwort",
   "gateGo": "Weiter",
   "codeWrong": "Das Passwort ist nicht richtig. Bitte prüfen Sie es oder schreiben Sie an lurdy@lurdy.eu.",
-  "galleryPending": "Fotos und ein kurzer Bericht von dieser Wallfahrt folgen in Kürze.",
+  "galleryPending": "Fotos und ein kurzer Bericht von dieser Wallfahrt folgen in Kürze."
  },
  "nav": [
   "ucast",
@@ -190,13 +190,13 @@
    "url": "/de/teilnahme/",
    "title": "Teilnahme",
    "description": "Wie Sie sich zur Wallfahrt des Ordens nach Lourdes anmelden, wie Sie bezahlen und wie Sie mit uns in Kontakt treten.",
-   "body": "<p class=\"lead\">Wenn Sie diese Informationen angesprochen haben und Sie mit uns an der Wallfahrt teilnehmen möchten, gehen Sie bitte so vor:</p><ol class=\"steps\"><li><b>Schicken Sie Ihre Anmeldung</b><span>Wählen Sie auf der Seite <a href=\"{prihlasky}\">Anmeldung</a> das Formular für Ihre Gruppe.</span></li><li><b>Warten Sie auf unsere Nachricht</b><span>Sie erfahren, ob Sie an der Wallfahrt teilnehmen können, und erhalten dazu Ihren persönlichen Verwendungszweck (variables Symbol) für die Zahlung.</span></li><li><b>Bezahlen Sie die Kosten der Wallfahrt</b><span>Auf das Konto Nr. {account} (IBAN {iban}) unter Angabe des Ihnen zugeteilten Verwendungszwecks.</span></li><li><b>Organisatorische Hinweise</b><span>Rechtzeitig erhalten Sie weitere Informationen zum Abflug und zum Ablauf der Wallfahrt.</span></li></ol><p>Wenn Sie an der Wallfahrt teilnehmen möchten, schicken Sie das ausgefüllte Anmeldeformular umgehend. Trotzdem kann es vorkommen, dass alle Plätze bereits vergeben sind und wir Ihre Anmeldung nicht annehmen können. Bitte glauben Sie uns, dass dies nicht aus bösem Willen geschieht und dass wir alles tun, um so vielen Interessenten wie möglich gerecht zu werden. Bitte warten Sie, bis wir Ihnen eine Nachricht schicken oder uns bei Ihnen melden.</p><h2>Organisatorische Hinweise</h2><p>Aufgrund der Erfahrungen der vergangenen Jahre und angesichts des Arbeitsaufwands, den die Organisation der Wallfahrt mit sich bringt, mussten wir folgende Maßnahmen treffen:</p><ul><li>wir verschicken keine Anmeldeformulare per Post; sie stehen auf dieser Website zum Herunterladen bereit oder können online ausgefüllt werden,</li><li>schicken Sie ausgefüllte Anmeldeformulare per E-Mail an <a href=\"mailto:{email}\">{email}</a> oder per Post an {post}; beschriften Sie den Umschlag gut sichtbar mit „Lurdy“,</li><li>alle weiteren Informationen schicken wir Ihnen per E-Mail,</li><li>rufen Sie bitte nicht in den Büros des Großpriorats Böhmen oder von Maltézská pomoc an; keines von beiden ist an der Organisation der Wallfahrt beteiligt und kann nähere Auskünfte geben,</li><li>nutzen Sie für die Kontaktaufnahme ausschließlich die E-Mail-Adresse <a href=\"mailto:{email}\">{email}</a>.</li></ul><p>Wir verstehen, dass dies für viele von Ihnen Schwierigkeiten mit sich bringen kann, doch ohne diese Maßnahmen wäre die Lage für uns nicht zu bewältigen. Bitten Sie gegebenenfalls Freunde oder Familie, Ihnen bei der elektronischen Kommunikation zu helfen.</p>"
+   "body": "<p class=\"lead\">Wenn Sie diese Informationen angesprochen haben und Sie mit uns an der Wallfahrt teilnehmen möchten, gehen Sie bitte so vor:</p><ol class=\"steps\"><li><b>Schicken Sie Ihre Anmeldung</b><span>Wählen Sie auf der Seite <a href=\"{prihlasky}\">Anmeldung</a> das Formular für Ihre Gruppe.</span></li><li><b>Warten Sie auf unsere Nachricht</b><span>Sie erfahren, ob Sie an der Wallfahrt teilnehmen können, und erhalten dazu Ihren persönlichen Verwendungszweck (variables Symbol) für die Zahlung.</span></li><li><b>Bezahlen Sie die Kosten der Wallfahrt</b><span>Auf das Konto Nr. {account} (IBAN {iban}) unter Angabe des Ihnen zugeteilten Verwendungszwecks.</span></li><li><b>Organisatorische Hinweise</b><span>Rechtzeitig erhalten Sie weitere Informationen zum Abflug und zum Ablauf der Wallfahrt.</span></li></ol><p>Wenn Sie an der Wallfahrt teilnehmen möchten, schicken Sie das ausgefüllte Anmeldeformular umgehend. Trotzdem kann es vorkommen, dass alle Plätze bereits vergeben sind und wir Ihre Anmeldung nicht annehmen können. Bitte glauben Sie uns, dass dies nicht aus bösem Willen geschieht und dass wir alles tun, um so vielen Interessenten wie möglich gerecht zu werden. Bitte warten Sie, bis wir Ihnen eine Nachricht schicken oder uns bei Ihnen melden.</p><h2>Organisatorische Hinweise</h2><p>Aufgrund der Erfahrungen der vergangenen Jahre und angesichts des Arbeitsaufwands, den die Organisation der Wallfahrt mit sich bringt, mussten wir folgende Maßnahmen treffen:</p><ul><li>wir verschicken keine Anmeldeformulare per Post; sie stehen auf dieser Website zum Herunterladen bereit oder können online ausgefüllt werden,</li><li>schicken Sie ausgefüllte Anmeldeformulare per E-Mail an <a href=\"mailto:{email}\">{email}</a> oder per Post an {post}; beschriften Sie den Umschlag gut sichtbar mit „Lurdy“,</li><li>alle weiteren Informationen schicken wir Ihnen per E-Mail,</li><li>rufen Sie bitte nicht in den Büros des Großpriorats Böhmen oder von Maltézská pomoc an; keines von beiden ist an der Organisation der Wallfahrt beteiligt und kann nähere Auskünfte geben.</li></ul><p>Wir verstehen, dass dies für viele von Ihnen Schwierigkeiten mit sich bringen kann, doch ohne diese Maßnahmen wäre die Lage für uns nicht zu bewältigen. Bitten Sie gegebenenfalls Freunde oder Familie, Ihnen bei der elektronischen Kommunikation zu helfen.</p>"
   },
   "prihlasky": {
    "url": "/de/anmeldung/",
    "title": "Anmeldung",
    "description": "Anmeldeformulare für die Wallfahrt des Ordens nach Lourdes für Kranke, Pilger und Teammitglieder.",
-   "body": "<p class=\"lead\">Um sich zur Wallfahrt anzumelden, gehen Sie bitte so vor:</p><ol class=\"steps\"><li><b>Füllen Sie die Anmeldung aus</b><span>Füllen Sie sie online aus, oder laden Sie das Formular herunter und schicken Sie es per E-Mail oder Post.</span></li><li><b>Warten Sie auf unsere Antwort</b><span>So bald wie möglich schicken wir Ihnen ausführliche Informationen zur Zahlung, zum Abreisetermin und zum weiteren Ablauf.</span></li></ol><h2>Einwilligung in die Verarbeitung personenbezogener Daten</h2><p>Mit Ihrer Anmeldung zur Wallfahrt willigen Sie ein, dass Maltézský nadační fond LOURDES zur Durchführung der Wallfahrt Ihre in der Anmeldung angegebenen personenbezogenen Daten verarbeitet, einschließlich der Angaben zu Ihrem Gesundheitszustand und Ihrer medizinischen Versorgung. Nach Ende der Wallfahrt dürfen die personenbezogenen Daten nur noch für statistische und Archivzwecke verarbeitet werden. Näheres finden Sie in der <a href=\"{privacy}\">Datenschutzerklärung</a>.</p><p>Mit dem Absenden der Anmeldung erklären Sie, dass Ihnen bewusst ist, dass falsche oder unvollständige Angaben zum Gesundheitszustand Komplikationen verursachen oder das Leben gefährden können, und Sie übernehmen dafür die volle Verantwortung.</p>"
+   "body": "<p class=\"lead\">Um sich zur Wallfahrt anzumelden, gehen Sie bitte so vor:</p><ol class=\"steps\"><li><b>Füllen Sie die Anmeldung aus</b><span>Online, oder laden Sie das Formular herunter und schicken Sie es per E-Mail oder Post.</span></li><li><b>Warten Sie auf unsere Antwort</b><span>So bald wie möglich schicken wir Ihnen ausführliche Informationen zur Zahlung, zum Abreisetermin und zum weiteren Ablauf.</span></li></ol><h2>Einwilligung in die Verarbeitung personenbezogener Daten</h2><p>Mit Ihrer Anmeldung zur Wallfahrt willigen Sie ein, dass Maltézský nadační fond LOURDES zur Durchführung der Wallfahrt Ihre in der Anmeldung angegebenen personenbezogenen Daten verarbeitet, einschließlich der Angaben zu Ihrem Gesundheitszustand und Ihrer medizinischen Versorgung. Nach Ende der Wallfahrt dürfen die personenbezogenen Daten nur noch für statistische und Archivzwecke verarbeitet werden. Näheres finden Sie in der <a href=\"{privacy}\">Datenschutzerklärung</a>.</p><p>Mit dem Absenden der Anmeldung erklären Sie, dass Ihnen bewusst ist, dass falsche oder unvollständige Angaben zum Gesundheitszustand Komplikationen verursachen oder das Leben gefährden können, und Sie übernehmen dafür die volle Verantwortung.</p>"
   },
   "nemocni": {
    "url": "/de/anmeldung/kranke/",
@@ -354,7 +354,7 @@
  "galleryTitle": "Lourdes {year}",
  "fields": {
   "relative": "Kontakt zu einem Familienangehörigen",
-  "health": "Gesundheitszustand",
+  "health": "Beschreiben Sie Ihren Gesundheitszustand",
   "doctor": "Hausarzt",
   "other": "Weitere Angaben",
   "name": "Vor- und Nachname",
@@ -367,9 +367,9 @@
   "mobile": "Mobiltelefon",
   "times": "Wie oft haben Sie bereits an unserer Wallfahrt teilgenommen?",
   "years": "In welchen Jahren?",
-  "relname": "Vor- und Nachname",
-  "relphone": "Telefon (Festnetz)",
-  "relmobile": "Mobiltelefon",
+  "relname": "Vor- und Nachname der Kontaktperson",
+  "relphone": "Festnetz der Kontaktperson",
+  "relmobile": "Mobiltelefon der Kontaktperson",
   "disability": "Grad der Behinderung (tschechischer Ausweis TP / ZTP / ZTP/P) und Mobilität",
   "otherlimit": "Andere Einschränkung",
   "diagnoses": "Diagnosen",
@@ -448,13 +448,13 @@
   "gp_first": "Vorname des Arztes",
   "gp_last": "Nachname des Arztes",
   "gp_address": "Praxisadresse mit PLZ",
-  "gp_phone": "Telefon",
-  "gp_email": "E-Mail",
-  "rel_first": "Vorname",
-  "rel_last": "Nachname",
-  "rel_address": "Adresse mit PLZ",
-  "rel_phone": "Telefon",
-  "rel_email": "E-Mail",
+  "gp_phone": "Telefon des Arztes",
+  "gp_email": "E-Mail des Arztes",
+  "rel_first": "Vorname der Kontaktperson",
+  "rel_last": "Nachname der Kontaktperson",
+  "rel_address": "Adresse der Kontaktperson mit PLZ",
+  "rel_phone": "Telefon der Kontaktperson",
+  "rel_email": "E-Mail der Kontaktperson",
   "escort": "Reist ein Angehöriger oder eine andere Begleitung mit Ihnen? Wer?",
   "g_subsidy": "Bezahlung der Wallfahrt",
   "subsidy": "Wie werden Sie die Wallfahrt bezahlen?",
