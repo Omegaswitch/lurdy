@@ -665,6 +665,7 @@ html:not(.js) .file-pick label{display:none}
 .apply .consent input{margin-top:3px}
 .submit{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);padding:var(--s5) var(--s6);background:var(--grey);border-top:3px solid var(--red)}
 .submit p{margin:0;flex:1 1 16rem}
+.submit .form-error{flex-basis:100%}
 button.btn{border:0;font-family:var(--ui);cursor:pointer}
 .btn--submit{min-height:54px;padding:0 var(--s6);font-size:1.05rem;letter-spacing:.01em;gap:var(--s3);box-shadow:0 6px 16px rgba(227,26,24,.22)}
 .btn--submit::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform var(--fast) var(--ease)}

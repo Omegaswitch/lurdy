@@ -760,7 +760,8 @@
             location.href = x.responseURL;
             return;
           }  // the server redirects to the thank-you page
-          document.open(); document.write(x.responseText); document.close();  // the server's own error page
+          var p = new DOMParser().parseFromString(x.responseText, "text/html").querySelector("main p");  // the sentence of the server's error page
+          say(p ? p.textContent : f.getAttribute(x.status === 413 ? "data-too-big" : "data-error")); reset();
         };
         x.onerror = function () { say(f.getAttribute("data-error")); reset(); };
         x.send(data);
