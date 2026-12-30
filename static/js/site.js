@@ -587,6 +587,7 @@
         return t.length > 60 ? t.slice(0, 57).replace(/\s+\S*$/, "") + "…" : t;
       }
       var l = box.querySelector("label, legend");
+      if (l) { l = l.cloneNode(true); l.querySelectorAll(".tip").forEach(function (n) { n.remove(); }); }  // the "?" hint is not part of the name
       return ((l && l.textContent) || el.name).replace(/\s*\*\s*$/, "").trim();
     }
     function why(el) {
@@ -657,16 +658,16 @@
       ask.querySelector("legend").id = "ask-title";
       ask.parentNode.removeChild(ask);
       dlg.appendChild(ask);  // still inside the form: its answer is sent and kept in the draft like any other
-      var why = document.createElement("p"), row = document.createElement("div"), go = document.createElement("button"), back = document.createElement("button");
-      why.className = "form-error"; why.setAttribute("role", "alert"); why.hidden = true;
+      var askErr = document.createElement("p"), row = document.createElement("div"), go = document.createElement("button"), back = document.createElement("button");
+      askErr.className = "form-error"; askErr.setAttribute("role", "alert"); askErr.hidden = true;
       row.className = "ask-buttons";
       go.type = "button"; go.className = "btn"; go.textContent = f.getAttribute("data-dlg-send");
       back.type = "button"; back.className = "btn btn--ghost"; back.textContent = f.getAttribute("data-dlg-back");
       row.appendChild(go); row.appendChild(back);
-      dlg.appendChild(why); dlg.appendChild(row);
+      dlg.appendChild(askErr); dlg.appendChild(row);
       f.appendChild(dlg);
       go.addEventListener("click", function () {
-        if (need && !ask.querySelector("input:checked")) { why.textContent = f.getAttribute("data-dlg-choose"); why.hidden = false; return; }
+        if (need && !ask.querySelector("input:checked")) { askErr.textContent = f.getAttribute("data-dlg-choose"); askErr.hidden = false; return; }
         if (afterAsk) { var then = afterAsk; afterAsk = null; dlg.close(); return then(); }  // saving to the list, not sending
         asked = true; dlg.close();
         f.requestSubmit ? f.requestSubmit() : f.submit();
@@ -675,7 +676,7 @@
       f.addEventListener("submit", function (e) {
         if (asked) { asked = false; return; }  // answered just now: carry on sending
         e.preventDefault(); e.stopImmediatePropagation();
-        why.hidden = true;
+        askErr.hidden = true;
         dlg.showModal();
       });
     }

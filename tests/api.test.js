@@ -1,5 +1,14 @@
 // node tests/api.test.js — exercises api/prihlaska.js with the email service stubbed. Exits non-zero on failure.
 const assert = require("assert");
+
+// site.js: a function and a variable of one name in the same function overwrite each other, so calling it throws ("why" in January 2027's form)
+{
+  const lines = require("fs").readFileSync(`${__dirname}/../static/js/site.js`, "utf8").split("\n"), indent = (l) => l.search(/\S/);
+  const owner = (i) => { for (let n = indent(lines[i]), j = i; j >= 0; j--) if (lines[j].trim() && indent(lines[j]) < n) { n = indent(lines[j]); if (lines[j].includes("function")) return j; } return -1; };
+  const named = {};
+  lines.forEach((l, i) => { const m = /^\s*function (\w+)/.exec(l); if (m) named[`${owner(i)} ${m[1]}`] = i + 1; });
+  lines.forEach((l, i) => { if (/^\s*var /.test(l)) for (const [, v] of l.matchAll(/(?:var|,) (\w+) =/g)) assert.ok(!named[`${owner(i)} ${v}`], `site.js:${i + 1}: var ${v} overwrites the function on line ${named[`${owner(i)} ${v}`]}`); });
+}
 const SITE = require("../content/site.json");
 SITE.registrationOpen = true; // the cached module object is the one the handler sees
 const OPENS = SITE.opensOn;
