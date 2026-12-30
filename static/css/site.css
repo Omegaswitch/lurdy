@@ -344,11 +344,13 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .wz-on>.wz-step[hidden]{display:flex!important;visibility:hidden;pointer-events:none}
 .wz-on .wz-nav{margin-top:auto;padding:var(--s4) 0;position:sticky;bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff 22%)}
 .wz-on .choose .wz-nav{max-width:none}
-@keyframes wz-next{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
-@keyframes wz-back{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
-.wz-in-next{animation:wz-next 380ms var(--ease) both}
-.wz-in-back{animation:wz-back 380ms var(--ease) both}
-@media (prefers-reduced-motion:reduce){.wz-in-next,.wz-in-back{animation:none}}
+@keyframes wz-next{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes wz-back{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+/* only the content moves, the buttons stand still */
+.wz-in-next>:not(.wz-nav){animation:wz-next var(--med) var(--ease) both}
+.wz-in-back>:not(.wz-nav){animation:wz-back var(--med) var(--ease) both}
+@media (prefers-reduced-motion:reduce){.wizard .wz-step>*{animation:none}}
+.wizard [tabindex="-1"]:focus{outline:none}
 @media (max-width:640px){.wz-progress button{flex-direction:column;align-items:flex-start;gap:var(--s2);font-size:.7rem}}
 .choose{margin-top:var(--s7);padding-top:var(--s6);border-top:1px solid var(--rule)}
 .choose h2{margin-bottom:var(--s4)}

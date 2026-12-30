@@ -204,7 +204,7 @@
       });
       if (push && at >= 0) history.pushState({ wz: k }, "", "#krok-" + (k + 1));
       if (at >= 0) {
-        if (wz.getBoundingClientRect().top < 0) wz.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (wz.getBoundingClientRect().top < 0) wz.scrollIntoView();
         var h = steps[k].querySelector("h2, .lead");
         if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
       }
