@@ -691,13 +691,17 @@
         f.reset(); fillForm(mine.f);
         idb("readonly", function (st) { return st.get(mine.id); }).then(function (files) { chosen = files || []; chosen.forEach(mine.shrunk ? ready : prep); render(); });
       } else editing = null;
+      var saving = false;
       var toCart = function (finished) {
+        if (saving) return;
+        saving = true;
         finished = finished !== false;
         var v = collect(), id = editing || "a" + Date.now(), x = v.f;
         var item = { id: id, form: f.getAttribute("data-draft"), lang: f.elements.lang.value, url: location.pathname,
           title: (document.querySelector("h1") || {}).textContent || "", t: Date.now(), f: x,
           done: finished, name: (x.firstname ? x.firstname + " " + (x.lastname || "") : x.name || "").trim() || (CU ? CU.cartNoName : "–") };
         Promise.all(chosen.map(prep)).then(function (small) {
+          if (small.reduce(function (n, x) { return n + x.size; }, 0) > LIMIT) { say(f.getAttribute("data-too-big")); throw 0; }
           item.shrunk = true;
           return idb("readwrite", function (st) { return st.put(small, id); });
         }).then(function () {
@@ -714,7 +718,7 @@
           cartRender(CU && (finished ? CU.cartSaved : CU.cartDraftSaved));
           var top = document.querySelector(".page-head") || f;
           if (top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
+        }).catch(function () {}).then(function () { saving = false; });
       };
       cartBtn.addEventListener("click", function () {
         if (!validate()) return;
