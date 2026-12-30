@@ -458,8 +458,8 @@
         });
       };
       var known = codeGet();
-      sha256(known).then(function (h) { if (known && h === gate.getAttribute("data-hash")) open(known); });
-      f.classList.add("locked"); go.hidden = false;
+      sha256(known).then(function (h) { if (known && h === gate.getAttribute("data-hash")) open(known); else f.classList.add("locked"); });
+      go.hidden = false;
       go.addEventListener("click", tryCode);
       codeIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tryCode(); } });
     }

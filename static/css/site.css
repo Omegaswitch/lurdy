@@ -346,6 +346,9 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .wz-on .wz-nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);max-width:68ch}
 .wz-on .wz-nav .btn--big{width:auto;flex:1 1 260px}
 .wz-on .wz-nav .btn--ghost{min-height:54px;padding:0 var(--s5);font-size:1rem}
+/* until site.js has built the steps, or has opened or locked a form, the content waits unseen (3 s at most) instead of jumping */
+.js .wizard:not(.wz-on),.js form.apply:not(.locked):has(>.gate:not([hidden])){animation:wait 3s}
+@keyframes wait{from,to{visibility:hidden}}
 .wz-on .choose{margin-top:0;padding-top:0;border-top:0}
 /* every step takes the height of the tallest one, so the buttons stay in the same place; the buttons also stay in view
    at the bottom of the screen while a step is longer than it */
