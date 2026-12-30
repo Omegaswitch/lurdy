@@ -531,7 +531,9 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .g-photo img{width:100%;transition:transform 600ms var(--ease)}
 @media (hover:hover){.g-photo:hover img{transform:scale(1.03)}}
 /* application form */
-.apply{max-width:640px;margin-top:var(--s5)}
+.apply{max-width:640px}
+.apply>.small{margin-bottom:var(--s5)}
+.page-main>.notice{margin-bottom:0;max-width:640px}
 .apply fieldset{border:0;margin:0 0 var(--s6);padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5)}
 .apply fieldset>legend{grid-column:1/-1;font:500 1.45rem/1.2 var(--display);color:var(--ink-strong);padding:0;margin-bottom:var(--s4);width:100%;border-bottom:1px solid var(--rule);padding-bottom:var(--s2)}
 .apply fieldset:empty{display:none}
@@ -558,7 +560,7 @@ form.apply.locked>:not(.gate):not(input[type=hidden]){display:none!important}
 legend .tip{font-size:.68rem}
 fieldset>p.hint{margin:0 0 var(--s4);max-width:68ch}
 /* what to know before filling in a form */
-.notes{border-left:4px solid var(--red);background:var(--grey);padding:var(--s4) var(--s5);margin:0 0 var(--s7);max-width:72ch}
+.notes{border-left:4px solid var(--red);background:var(--grey);padding:var(--s4) var(--s5);margin:0;max-width:640px}
 .notes h2{margin:0 0 var(--s3)}
 .notes ul{margin:0;padding-left:1.2em}
 .notes li+li{margin-top:var(--s2)}
@@ -577,7 +579,7 @@ dialog.ask .opts label{padding:var(--s2) 0}
 .apply .consent{align-items:flex-start;flex-wrap:wrap;min-height:0;padding-block:var(--s2)}
 .consent>span{flex:1 1 0}
 .consent .field-error{flex:0 0 100%}
-.date-parts{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) minmax(0,1fr);gap:var(--s2);margin-top:var(--s1)}
+.date-parts{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) minmax(0,1fr);gap:var(--s2)}
 .apply select{width:100%;min-height:46px;padding:10px 34px 10px 12px;border:1px solid #8a8a8a;border-radius:2px;font:inherit;font-size:1rem;color:var(--ink-strong);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e31a18' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;cursor:pointer}
 .apply .other-input{margin-top:var(--s2)}
 .js .apply .other-input{margin-top:0}
@@ -596,7 +598,7 @@ fieldset>.field-error{margin-top:4px}
 .apply select:focus-visible{outline:2px solid var(--red);outline-offset:0;border-color:var(--red)}
 .apply select:invalid{color:var(--muted)}
 .apply option{color:var(--ink-strong)}
-.file-pick{position:relative;padding:var(--s4);border:1px dashed #8a8a8a;background:var(--grey);margin-top:var(--s1)}
+.file-pick{position:relative;padding:var(--s4);border:1px dashed #8a8a8a;background:var(--grey)}
 .file-pick label{cursor:pointer;color:var(--red-text);box-shadow:inset 0 0 0 1px var(--red-text)}
 .js .apply .file-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 html:not(.js) .file-pick label{display:none}
@@ -660,7 +662,8 @@ button.btn{border:0;font-family:var(--ui);cursor:pointer}
 .btn--submit{min-height:54px;padding:0 var(--s6);font-size:1.05rem;letter-spacing:.01em;gap:var(--s3);box-shadow:0 6px 16px rgba(227,26,24,.22)}
 .btn--submit::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform var(--fast) var(--ease)}
 .btn--submit:hover::after{transform:translateX(3px) rotate(45deg)}
-.paper{margin-top:var(--s7);padding-top:var(--s5);border-top:1px solid var(--rule);max-width:760px}
+.paper{margin-top:var(--s7);padding-top:var(--s5);border-top:1px solid var(--rule);max-width:640px}
+.page-main>.paper{margin-top:var(--s4)}
 .paper p{margin:var(--s2) 0 var(--s4)}
 .apply button[disabled]{opacity:.7;cursor:progress}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
