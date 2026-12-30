@@ -527,6 +527,12 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .faq summary:hover{color:var(--red-text)}
 .faq .prose{padding:0 0 var(--s4)}
 .faq .prose p:first-child{margin-top:0}
+/* …opening smoothly where the browser can */
+@supports selector(::details-content){
+  .faq{interpolate-size:allow-keywords}
+  .faq details::details-content{height:0;overflow:clip;transition:height var(--med) var(--ease),content-visibility var(--med) allow-discrete}
+  .faq details[open]::details-content{height:auto}
+}
 /* gallery: one year per row, photo beside the story */
 .gallery{list-style:none;margin:0;padding:0;display:grid;gap:var(--s7)}
 .g-item{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:var(--s6);align-items:start;scroll-margin-top:var(--s5)}
