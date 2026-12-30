@@ -509,14 +509,11 @@ def render_gallery(lang):
     g, u = L[lang]["gallery"], L[lang]["ui"]
     def item(y):
         title = esc(fill(L[lang]['galleryTitle'], year=y))
-        if not (STATIC / f"media/{y}-800.webp").exists():  # a year waiting for its photos and report
-            return (f'<li class="g-item g-item--soon" id="lurdy-{y}"><div class="g-photo g-soon" aria-hidden="true"><span>{y}</span>'
-                    f'<small>{esc(u["galleryPhotoSoon"])}</small></div><div><h2 class="display-s">{title}</h2><p>{esc(g.get(y) or u["galleryPending"])}</p></div></li>')
         big = next(w for w in (1600, 1280, 800) if (STATIC / f"media/{y}-{w}.webp").exists())
         img = photo(y, fill(L[lang]['galleryTitle'], year=y), sizes='(min-width: 961px) 420px, calc(100vw - 32px)', eager=y == SITE['gallery'][0])
         return (f'<li class="g-item" id="lurdy-{y}"><a class="g-photo" href="/media/{y}-{big}.webp">{img}</a>'
                 f'<div><h2 class="display-s">{title}</h2><p>{esc(g.get(y) or u["galleryPending"])}</p></div></li>')
-    items = "".join(item(y) for y in SITE["gallery"])
+    items = "".join(item(y) for y in SITE["gallery"] if (STATIC / f"media/{y}-800.webp").exists())  # a year shows once it has its photo
     return page("fotogalerie", lang, f'<ol class="gallery">{items}</ol>', lead=g["lead"], image="/media/2019-1600.webp")
 
 
