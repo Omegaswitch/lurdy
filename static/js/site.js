@@ -763,7 +763,8 @@
           var p = new DOMParser().parseFromString(x.responseText, "text/html").querySelector("main p");  // the sentence of the server's error page
           say(p ? p.textContent : f.getAttribute(x.status === 413 ? "data-too-big" : "data-error")); reset();
         };
-        x.onerror = function () { say(f.getAttribute("data-error")); reset(); };
+        x.upload.onload = function () { setTimeout(function () { if (x.readyState < 4) x.abort(); }, 60000); };  // no answer
+        x.onerror = x.onabort = function () { say(f.getAttribute("data-error")); reset(); };
         x.send(data);
       }).catch(function () { say(f.getAttribute("data-error")); reset(); });
     });
