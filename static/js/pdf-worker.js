@@ -6,7 +6,7 @@ onmessage = async (e) => {
   try {
     const gs = await load({ print() {}, printErr() {} });
     gs.FS.writeFile("in.pdf", new Uint8Array(e.data));
-    gs.callMain(["-sDEVICE=pdfwrite", "-dPDFSETTINGS=/ebook", "-dCompatibilityLevel=1.5", "-dNOPAUSE", "-dQUIET", "-dBATCH", "-sOutputFile=out.pdf", "in.pdf"]);
+    if (gs.callMain(["-sDEVICE=pdfwrite", "-dPDFSETTINGS=/ebook", "-dCompatibilityLevel=1.5", "-dNOPAUSE", "-dQUIET", "-dBATCH", "-dPDFSTOPONERROR", "-sOutputFile=out.pdf", "in.pdf"])) throw 0;  // locked or damaged: the original is sent
     const out = gs.FS.readFile("out.pdf");
     postMessage(out, [out.buffer]);
   } catch (err) {
