@@ -54,7 +54,9 @@ function call(body, headers = {}) {
   });
 }
 
-const good = { code: "lurdy2027", form: "poutnici", lang: "en", name: "Jan <b>Novák</b>", birth_d: "1", birth_m: "1", birth_y: "1950", gender: "male", email: "jan@example.com", address: "Praha", idnum: "123",
+// a password of its own: the real one is nowhere in the code, only its SHA-256 in content/site.json
+require("../content/site.json").codeHash = require("crypto").createHash("sha256").update("zkouska").digest("hex");
+const good = { code: "zkouska", form: "poutnici", lang: "en", name: "Jan <b>Novák</b>", birth_d: "1", birth_m: "1", birth_y: "1950", gender: "male", email: "jan@example.com", address: "Praha", idnum: "123",
   idvalid_d: "31", idvalid_m: "12", idvalid_y: "2030", mobile: "777", relname: "Eva", relmobile: "666", diet: "yes", dietkind: ["diabetic", "nosalt"], declaration: "yes", consent: "yes" };
 
 (async () => {
@@ -74,7 +76,7 @@ const good = { code: "lurdy2027", form: "poutnici", lang: "en", name: "Jan <b>No
   assert.equal((await call({ ...good, consent: "" })).status, 400, "consent is required");
   assert.equal((await call({ ...good, code: "" })).status, 401, "the code is required");
   assert.equal((await call({ ...good, code: "lurdy2026" })).status, 401, "a wrong code is refused");
-  assert.equal((await call({ ...good, code: " LURDY2027 " })).status, 303, "the code ignores case and spaces");
+  assert.equal((await call({ ...good, code: "Zkouska " })).status, 303, "the code ignores case and spaces");
   sent.length = 0;
   assert.equal((await call({ ...good, diet: "maybe" })).status, 400, "unknown option");
   assert.equal((await call({ ...good, gender: "" })).status, 400, "gender is required");
@@ -107,7 +109,7 @@ const good = { code: "lurdy2027", form: "poutnici", lang: "en", name: "Jan <b>No
   process.env.LURDY_INTAKE_SECRET = "s".repeat(40);
   sent.length = 0;
   // the sick pilgrims' form (from the organisers' paper form "Přihláška Lurdy")
-  const sick = { code: "lurdy2027", form: "nemocni", lang: "cs", stay: "stay_accueil", title: "Ing.", firstname: "Jan <b>", lastname: "Novák</b>", rc: "500101/1234",
+  const sick = { code: "zkouska", form: "nemocni", lang: "cs", stay: "stay_accueil", title: "Ing.", firstname: "Jan <b>", lastname: "Novák</b>", rc: "500101/1234",
     birth_d: "1", birth_m: "1", birth_y: "1950", gender: "male", address: "Praha", telefon: "777", email: "jan@example.com", idnum: "123",
     idvalid_d: "31", idvalid_m: "12", idvalid_y: "2030", health_issues: "fiktivní diagnóza", mobility: ["mob_cane", "mob_wheelchair"],
     hygiene_level: "lvl_help", wc: "yes", eating: "lvl_self", devices: "dev_gluco", medication: "fiktivní lék", allergy: "no",
