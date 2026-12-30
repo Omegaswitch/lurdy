@@ -734,7 +734,7 @@
     }
 
     f.addEventListener("submit", function (e) {
-      if (b) { b.setAttribute("data-label", b.textContent); b.disabled = true; b.textContent = b.getAttribute("data-sending"); }
+      if (b) { b.style.minWidth = b.offsetWidth + "px"; b.setAttribute("data-label", b.textContent); b.disabled = true; b.textContent = b.getAttribute("data-sending"); }
       if (!input || !window.FormData || !window.XMLHttpRequest) return;  // plain post
       e.preventDefault();
       say("");
