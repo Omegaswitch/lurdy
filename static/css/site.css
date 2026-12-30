@@ -424,7 +424,11 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 
 /* ---------- touch: standalone links get a finger-sized target (44px) without changing desktop ---------- */
 @media (pointer:coarse){
-  .crumbs li>*,.link-strong,.f-nav a,.f-red a,.contact-card a,.plain-links a{display:inline-block;padding-block:12px}
+  .crumbs li>*,.link-strong,.f-nav a,.f-red a,.contact-card a,.plain-links a,.downloads a{display:inline-block;padding-block:12px}
+  .side-nav a{padding-block:10px}
+  .lang a,.tip{position:relative}
+  .lang a::after{content:"";position:absolute;inset:-8px -2px}
+  .tip::after{content:"";position:absolute;inset:-12px -12px -4px}
   .crumbs{padding-top:var(--s2)}
   .crumbs ol{gap:0}
   .f-nav ul{row-gap:0}
