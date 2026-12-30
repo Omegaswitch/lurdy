@@ -131,10 +131,13 @@
     // Choosing a card asks for the code inside the card: it grows to show a field and a button; the loader runs while
     // it is checked, then the field turns green with a tick and the steps go on. Kept in this browser once right.
     var hash = wz.getAttribute("data-code-hash");
-    // only the chosen card grows: the others keep the height they have now
+    // only the chosen card grows, from the height all had before: the others keep it, also when another card is chosen next
     function holdOthers(li) {
       var list = wz.querySelector(".form-cards");
-      list.querySelectorAll("li").forEach(function (x) { x.style.height = li && x !== li ? x.offsetHeight + "px" : ""; });
+      list.querySelectorAll("li").forEach(function (x) {
+        if (li && !list.classList.contains("one-open")) x._h = x.offsetHeight + "px";
+        x.style.minHeight = li ? x._h : "";
+      });
       list.classList.toggle("one-open", !!li);
     }
     function withCode(li, then) {
@@ -165,7 +168,7 @@
                 inp.focus(); inp.select(); return;
               }
               try { localStorage.setItem("regcode", code); } catch (e) {}
-              box.querySelector(".code-row").classList.add("ok"); inp.readOnly = true; btn.hidden = true;
+              box.querySelector(".code-row").classList.add("ok"); inp.readOnly = true; btn.style.visibility = "hidden";
               setTimeout(function () { box._then(); }, 750);
             });
           };
@@ -204,7 +207,7 @@
       });
       if (push && at >= 0) history.pushState({ wz: k }, "", "#krok-" + (k + 1));
       if (at >= 0) {
-        if (wz.getBoundingClientRect().top < 0) wz.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (wz.getBoundingClientRect().top < 0) wz.scrollIntoView();
         var h = steps[k].querySelector("h2, .lead");
         if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
       }
@@ -458,8 +461,8 @@
         });
       };
       var known = codeGet();
-      sha256(known).then(function (h) { if (known && h === gate.getAttribute("data-hash")) open(known); });
-      f.classList.add("locked"); go.hidden = false;
+      sha256(known).then(function (h) { if (known && h === gate.getAttribute("data-hash")) open(known); else f.classList.add("locked"); });
+      go.hidden = false;
       go.addEventListener("click", tryCode);
       codeIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tryCode(); } });
     }
@@ -480,10 +483,11 @@
     // Each file starts shrinking the moment it is picked (one at a time: Ghostscript is memory-hungry on older phones),
     // so sending only has to upload. done: file → its shrunk version.
     var queue = Promise.resolve(), jobs = new Map(), done = new Map();
+    function tooBig() { return chosen.reduce(function (n, x) { return n + (done.get(x) || x).size; }, 0) > LIMIT; }
     function prep(file) {
       if (!jobs.has(file)) {
         jobs.set(file, queue = queue.then(function () {
-          return TYPES.indexOf(file.type) < 0 ? file : (file.type === "application/pdf" ? shrinkPdf(file) : shrinkImage(file));
+          return TYPES.indexOf(file.type) < 0 ? file : (file.type === "application/pdf" ? (tooBig() ? shrinkPdf(file) : file) : shrinkImage(file));
         }).catch(function () { return file; }).then(function (out) { done.set(file, out); render(); return out; }));
       }
       return jobs.get(file);
@@ -516,7 +520,9 @@
       chosen = chosen.concat(picked);
       input.value = "";  // the list above is now the source of truth
       render(); check();
-      picked.forEach(prep);
+      // PDFs are shrunk only when all files together are over the limit (the tool for it is an 11 MB download)
+      if (tooBig()) chosen.forEach(function (x) { if (done.get(x) === x) { jobs.delete(x); done.delete(x); } });
+      chosen.forEach(prep);
     });
 
     // the unfinished application is kept in this browser until it is sent (not attachments, not the consents)
@@ -576,7 +582,7 @@
       store(null); f.reset(); chosen = []; render(); say(""); note.hidden = true;
     });
 
-    // Errors in words (GOV.UK): each under its label and hint, and a summary at the top linking to each field.
+    // Errors in words (GOV.UK): each under its field, and a summary at the top linking to each field.
     // The browser's own bubbles stay for any form without the texts.
     var E = JSON.parse(f.getAttribute("data-errors") || "null");
     if (E) f.noValidate = true;
@@ -587,6 +593,7 @@
         return t.length > 60 ? t.slice(0, 57).replace(/\s+\S*$/, "") + "…" : t;
       }
       var l = box.querySelector("label, legend");
+      if (l) { l = l.cloneNode(true); l.querySelectorAll(".tip").forEach(function (n) { n.remove(); }); }  // the "?" hint is not part of the name
       return ((l && l.textContent) || el.name).replace(/\s*\*\s*$/, "").trim();
     }
     function why(el) {
@@ -612,9 +619,8 @@
         var msg = why(el), p = document.createElement("p");
         p.className = "field-error"; p.id = (el.id || el.name) + "-err"; p.textContent = msg;
         box.classList.add("has-error"); el.setAttribute("aria-invalid", "true");
-        var after = box.querySelector(":scope > .hint") || box.querySelector(":scope > label, :scope > legend");
-        if (box.classList.contains("consent") || !after) box.appendChild(p); else after.insertAdjacentElement("afterend", p);
-        list.push({ el: el, text: nameOf(box, el) + ": " + msg });
+        box.appendChild(p);
+        list.push({ el: el, text: nameOf(box, el) });
       });
       if (!list.length) return true;
       var sum = document.createElement("div"), h = document.createElement("h2"), ul = document.createElement("ul");
@@ -627,7 +633,7 @@
       });
       sum.appendChild(h); sum.appendChild(ul);
       f.insertBefore(sum, f.firstChild);
-      sum.focus();
+      sum.focus({ preventScroll: true }); sum.scrollIntoView();
       return false;
     }
     if (E) {
@@ -657,16 +663,16 @@
       ask.querySelector("legend").id = "ask-title";
       ask.parentNode.removeChild(ask);
       dlg.appendChild(ask);  // still inside the form: its answer is sent and kept in the draft like any other
-      var why = document.createElement("p"), row = document.createElement("div"), go = document.createElement("button"), back = document.createElement("button");
-      why.className = "form-error"; why.setAttribute("role", "alert"); why.hidden = true;
+      var askErr = document.createElement("p"), row = document.createElement("div"), go = document.createElement("button"), back = document.createElement("button");
+      askErr.className = "form-error"; askErr.setAttribute("role", "alert"); askErr.hidden = true;
       row.className = "ask-buttons";
       go.type = "button"; go.className = "btn"; go.textContent = f.getAttribute("data-dlg-send");
       back.type = "button"; back.className = "btn btn--ghost"; back.textContent = f.getAttribute("data-dlg-back");
       row.appendChild(go); row.appendChild(back);
-      dlg.appendChild(why); dlg.appendChild(row);
+      dlg.appendChild(askErr); dlg.appendChild(row);
       f.appendChild(dlg);
       go.addEventListener("click", function () {
-        if (need && !ask.querySelector("input:checked")) { why.textContent = f.getAttribute("data-dlg-choose"); why.hidden = false; return; }
+        if (need && !ask.querySelector("input:checked")) { askErr.textContent = f.getAttribute("data-dlg-choose"); askErr.hidden = false; return; }
         if (afterAsk) { var then = afterAsk; afterAsk = null; dlg.close(); return then(); }  // saving to the list, not sending
         asked = true; dlg.close();
         f.requestSubmit ? f.requestSubmit() : f.submit();
@@ -675,7 +681,7 @@
       f.addEventListener("submit", function (e) {
         if (asked) { asked = false; return; }  // answered just now: carry on sending
         e.preventDefault(); e.stopImmediatePropagation();
-        why.hidden = true;
+        askErr.hidden = true;
         dlg.showModal();
       });
     }
@@ -690,13 +696,17 @@
         f.reset(); fillForm(mine.f);
         idb("readonly", function (st) { return st.get(mine.id); }).then(function (files) { chosen = files || []; chosen.forEach(mine.shrunk ? ready : prep); render(); });
       } else editing = null;
+      var saving = false;
       var toCart = function (finished) {
+        if (saving) return;
+        saving = true;
         finished = finished !== false;
         var v = collect(), id = editing || "a" + Date.now(), x = v.f;
         var item = { id: id, form: f.getAttribute("data-draft"), lang: f.elements.lang.value, url: location.pathname,
           title: (document.querySelector("h1") || {}).textContent || "", t: Date.now(), f: x,
           done: finished, name: (x.firstname ? x.firstname + " " + (x.lastname || "") : x.name || "").trim() || (CU ? CU.cartNoName : "–") };
         Promise.all(chosen.map(prep)).then(function (small) {
+          if (small.reduce(function (n, x) { return n + x.size; }, 0) > LIMIT) { say(f.getAttribute("data-too-big")); throw 0; }
           item.shrunk = true;
           return idb("readwrite", function (st) { return st.put(small, id); });
         }).then(function () {
@@ -705,15 +715,10 @@
           store(null); f.reset(); chosen = []; render(); if (note) note.hidden = true;
           editing = null;
           if (location.search) history.replaceState(null, "", location.pathname);
-          if (cartBox) {  // on phones the bar opens to show it went in, then folds back so the form is free again
-            cartBox.classList.add("open");
-            clearTimeout(cartBox._fold);
-            cartBox._fold = setTimeout(function () { cartBox.classList.remove("open"); var t = cartBox.querySelector(".cart-toggle"); if (t) t.setAttribute("aria-expanded", "false"); }, 4000);
-          }
           cartRender(CU && (finished ? CU.cartSaved : CU.cartDraftSaved));
           var top = document.querySelector(".page-head") || f;
-          if (top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
+          if (top.getBoundingClientRect().top < 0) top.scrollIntoView();
+        }).catch(function () {}).then(function () { saving = false; });
       };
       cartBtn.addEventListener("click", function () {
         if (!validate()) return;
@@ -729,7 +734,7 @@
     }
 
     f.addEventListener("submit", function (e) {
-      if (b) { b.setAttribute("data-label", b.textContent); b.disabled = true; b.textContent = b.getAttribute("data-sending"); }
+      if (b) { b.style.minWidth = b.offsetWidth + "px"; b.setAttribute("data-label", b.textContent); b.disabled = true; b.textContent = b.getAttribute("data-sending"); }
       if (!input || !window.FormData || !window.XMLHttpRequest) return;  // plain post
       e.preventDefault();
       say("");
@@ -755,9 +760,11 @@
             location.href = x.responseURL;
             return;
           }  // the server redirects to the thank-you page
-          document.open(); document.write(x.responseText); document.close();  // the server's own error page
+          var p = new DOMParser().parseFromString(x.responseText, "text/html").querySelector("main p");  // the sentence of the server's error page
+          say(p ? p.textContent : f.getAttribute(x.status === 413 ? "data-too-big" : "data-error")); reset();
         };
-        x.onerror = function () { say(f.getAttribute("data-error")); reset(); };
+        x.upload.onload = function () { setTimeout(function () { if (x.readyState < 4) x.abort(); }, 60000); };  // no answer
+        x.onerror = x.onabort = function () { say(f.getAttribute("data-error")); reset(); };
         x.send(data);
       }).catch(function () { say(f.getAttribute("data-error")); reset(); });
     });

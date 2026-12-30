@@ -115,7 +115,7 @@
   "sendError": "The application could not be sent. Please check your internet connection and try again.",
   "source": "Source code",
   "removeFile": "Remove",
-  "draftNote": "Your application is saved as you go, only in this browser, so you don’t lose it; it is deleted once sent. Attachments are not saved.",
+  "draftNote": "An unfinished application stays only in this browser, without attachments.",
   "draftClear": "Clear the form",
   "chooseFiles": "Choose files",
   "errorServer": "The application could not be sent because of a technical problem. What you filled in is still saved in your browser; please try again shortly, or send the application by email to lurdy@lurdy.eu.",
@@ -172,8 +172,7 @@
   "gateLabel": "Password",
   "gateGo": "Continue",
   "codeWrong": "The password is not correct. Please check it, or write to lurdy@lurdy.eu.",
-  "galleryPending": "Photos and a short report from this pilgrimage are coming soon.",
-  "galleryPhotoSoon": "Photos coming soon"
+  "galleryPending": "Photos and a short report from this pilgrimage are coming soon."
  },
  "nav": [
   "ucast",
@@ -191,13 +190,13 @@
    "url": "/en/taking-part/",
    "title": "Taking part",
    "description": "How to apply for the Order’s pilgrimage to Lourdes, how to pay and how to contact us.",
-   "body": "<p class=\"lead\">If this information has caught your interest and you would like to join us on the pilgrimage, please proceed as follows:</p><ol class=\"steps\"><li><b>Send your application</b><span>Choose the application form for your group on the <a href=\"{prihlasky}\">Applications</a> page.</span></li><li><b>Wait to hear from us</b><span>We will let you know whether you have a place on the pilgrimage and send you your personal payment reference (variable symbol).</span></li><li><b>Pay for the pilgrimage</b><span>To account no. {account} (IBAN {iban}), quoting the payment reference you have been given.</span></li><li><b>Practical instructions</b><span>In good time, you will receive further information about the flight and the pilgrimage programme.</span></li></ol><p>If you would like to take part in the pilgrimage, send your completed application straight away. Even so, all places may already be taken and we may not be able to accept your application. Please believe us that this is not ill will on our part and that we do our very best to accommodate as many people as possible. Please wait until we send you a message or get in touch with you.</p><h2>Practical instructions</h2><p>Based on our experience from previous years and given the amount of work involved in organising the pilgrimage, we have had to take the following measures:</p><ul><li>we do not send application forms by post; they can be downloaded from this website or filled in online,</li><li>send completed application forms by email to <a href=\"mailto:{email}\">{email}</a> or by post to {post}; please mark the envelope clearly “Lurdy”,</li><li>we will send you all further information by email,</li><li>please do not telephone the offices of the Grand Priory of Bohemia or of Maltézská pomoc; neither of them is involved in organising the pilgrimage and they cannot give detailed information,</li><li>please contact us by email only, at <a href=\"mailto:{email}\">{email}</a>.</li></ul><p>We understand that this may cause difficulties for many of you, but without these measures the situation would be unmanageable for us. Please ask your friends or family to help you with email.</p>"
+   "body": "<p class=\"lead\">If this information has caught your interest and you would like to join us on the pilgrimage, please proceed as follows:</p><ol class=\"steps\"><li><b>Send your application</b><span>Choose the application form for your group on the <a href=\"{prihlasky}\">Applications</a> page.</span></li><li><b>Wait to hear from us</b><span>We will let you know whether you have a place on the pilgrimage and send you your personal payment reference (variable symbol).</span></li><li><b>Pay for the pilgrimage</b><span>To account no. {account} (IBAN {iban}), quoting the payment reference you have been given.</span></li><li><b>Practical instructions</b><span>In good time, you will receive further information about the flight and the pilgrimage programme.</span></li></ol><p>If you would like to take part in the pilgrimage, send your completed application straight away. Even so, all places may already be taken and we may not be able to accept your application. Please believe us that this is not ill will on our part and that we do our very best to accommodate as many people as possible. Please wait until we send you a message or get in touch with you.</p><h2>Practical instructions</h2><p>Based on our experience from previous years and given the amount of work involved in organising the pilgrimage, we have had to take the following measures:</p><ul><li>we do not send application forms by post; they can be downloaded from this website or filled in online,</li><li>send completed application forms by email to <a href=\"mailto:{email}\">{email}</a> or by post to {post}; please mark the envelope clearly “Lurdy”,</li><li>we will send you all further information by email,</li><li>please do not telephone the offices of the Grand Priory of Bohemia or of Maltézská pomoc; neither of them is involved in organising the pilgrimage and they cannot give detailed information.</li></ul><p>We understand that this may cause difficulties for many of you, but without these measures the situation would be unmanageable for us. Please ask your friends or family to help you with email.</p>"
   },
   "prihlasky": {
    "url": "/en/applications/",
    "title": "Applications",
    "description": "Application forms for the Order’s pilgrimage to Lourdes for the sick, pilgrims and team members.",
-   "body": "<p class=\"lead\">To apply for the pilgrimage, please proceed as follows:</p><ol class=\"steps\"><li><b>Choose your group</b><span>A sick person staying at the Accueil (mainly wheelchair users and the seriously ill), a sick person staying at the hotel (sick people who can walk), a healthy pilgrim staying at the hotel, or a team member.</span></li><li><b>Fill in the application</b><span>Choose the right application form below and fill it in online, or download it and send it by email or post.</span></li><li><b>Wait for our reply</b><span>As soon as possible, we will send you detailed information about payment, the departure date and the rest of the arrangements.</span></li></ol><h2>Consent to the processing of personal data</h2><p>By applying for the pilgrimage, you consent to Maltézský nadační fond LOURDES processing the personal data given in your application, including data about your health and health care, for the purpose of organising the pilgrimage. After the pilgrimage, personal data may be processed only for statistical and archival purposes. You will find more details in the <a href=\"{privacy}\">privacy policy</a>.</p><p>By submitting an application, you declare that you are aware that false or incomplete information about your state of health may cause complications or put your life at risk, and you take full responsibility for this.</p>"
+   "body": "<p class=\"lead\">To apply for the pilgrimage, please proceed as follows:</p><ol class=\"steps\"><li><b>Fill in the application</b><span>Online, or download it and send it by email or post.</span></li><li><b>Wait for our reply</b><span>As soon as possible, we will send you detailed information about payment, the departure date and the rest of the arrangements.</span></li></ol><h2>Consent to the processing of personal data</h2><p>By applying for the pilgrimage, you consent to Maltézský nadační fond LOURDES processing the personal data given in your application, including data about your health and health care, for the purpose of organising the pilgrimage. After the pilgrimage, personal data may be processed only for statistical and archival purposes. You will find more details in the <a href=\"{privacy}\">privacy policy</a>.</p><p>By submitting an application, you declare that you are aware that false or incomplete information about your state of health may cause complications or put your life at risk, and you take full responsibility for this.</p>"
   },
   "nemocni": {
    "url": "/en/applications/sick/",
@@ -355,7 +354,7 @@
  "galleryTitle": "Lourdes {year}",
  "fields": {
   "relative": "Family member to contact",
-  "health": "State of health",
+  "health": "Describe your state of health",
   "doctor": "General practitioner",
   "other": "Other information",
   "name": "First name and surname",
@@ -368,9 +367,9 @@
   "mobile": "Mobile",
   "times": "How many times have you taken part in our pilgrimage?",
   "years": "In which years?",
-  "relname": "First name and surname",
-  "relphone": "Telephone (landline)",
-  "relmobile": "Mobile",
+  "relname": "Contact person's first name and surname",
+  "relphone": "Contact person's landline",
+  "relmobile": "Contact person's mobile",
   "disability": "Disability level (Czech TP / ZTP / ZTP/P card) and mobility",
   "otherlimit": "Other limitation",
   "diagnoses": "Diagnoses",
@@ -449,13 +448,13 @@
   "gp_first": "Doctor's first name",
   "gp_last": "Doctor's surname",
   "gp_address": "Surgery address with postcode",
-  "gp_phone": "Phone",
-  "gp_email": "E-mail",
-  "rel_first": "First name",
-  "rel_last": "Surname",
-  "rel_address": "Address with postcode",
-  "rel_phone": "Phone",
-  "rel_email": "E-mail",
+  "gp_phone": "Doctor's phone",
+  "gp_email": "Doctor's e-mail",
+  "rel_first": "Contact person's first name",
+  "rel_last": "Contact person's surname",
+  "rel_address": "Contact person's address with postcode",
+  "rel_phone": "Contact person's phone",
+  "rel_email": "Contact person's e-mail",
   "escort": "Is a family member or someone else travelling with you? Who?",
   "g_subsidy": "Paying for the pilgrimage",
   "subsidy": "How will you pay for the pilgrimage?",

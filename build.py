@@ -285,7 +285,7 @@ def contact_card(lang):
     return f"""<dl class="contact-card">
  <div><dt>{esc(u['email'])}</dt><dd><a href="mailto:{c['email']}">{c['email']}</a></dd></div>
  <div><dt>{esc(u['post'])}</dt><dd>{'<br>'.join(esc(x) for x in c['post'])}</dd></div>
-</dl><p class="small">{esc(u['contactNote'])}</p>"""
+</dl>"""
 
 
 def downloads(lang):
@@ -444,7 +444,7 @@ def render_home(lang):
 <section class="band band-candles" aria-labelledby="org-title"><div class="wrap split">
  <div class="split-head"><h2 id="org-title" class="display-m">{esc(u['organiserTitle'])}</h2><p>{esc(u['organiserText'])}</p></div>
  <div class="org-cols">
-  <div><h3 class="display-s">{esc(u['contactTitle'])}</h3>{contact_card(lang)}</div>
+  <div><h3 class="display-s">{esc(u['contactTitle'])}</h3>{contact_card(lang)}<p class="small">{esc(u['contactNote'])}</p></div>
   <div><h3 class="display-s">{esc(u['docsTitle'])}</h3>{downloads(lang)}<h3 class="display-s">{esc(u['linksTitle'])}</h3><ul class="plain-links">{links}</ul></div>
  </div>
 </div></section>
@@ -455,9 +455,8 @@ def render_home(lang):
 
 def render_section(key, lang):
     t, kw = L[lang], facts(lang)
-    inner = f'<div class="prose">{fill(t["pages"][key]["body"], **kw)}</div>'
-    if key == "ucast":
-        inner += f'<h2>{esc(t["ui"]["contactTitle"])}</h2>' + contact_card(lang)
+    contact = f'<h2>{esc(t["ui"]["contactTitle"])}</h2>{contact_card(lang)}' if key == "ucast" else ""
+    inner = f'<div class="prose">{fill(t["pages"][key]["body"], **kw)}{contact}</div>'
     if key == "prihlasky":
         # read first (the steps, the consent), then choose the form: big cards, each with a big button. A form not open
         # yet has a quiet button saying from when; site.js swaps in the real one on that day.
@@ -510,14 +509,11 @@ def render_gallery(lang):
     g, u = L[lang]["gallery"], L[lang]["ui"]
     def item(y):
         title = esc(fill(L[lang]['galleryTitle'], year=y))
-        if not (STATIC / f"media/{y}-800.webp").exists():  # a year waiting for its photos and report
-            return (f'<li class="g-item g-item--soon" id="lurdy-{y}"><div class="g-photo g-soon" aria-hidden="true"><span>{y}</span>'
-                    f'<small>{esc(u["galleryPhotoSoon"])}</small></div><div><h2 class="display-s">{title}</h2><p>{esc(g.get(y) or u["galleryPending"])}</p></div></li>')
         big = next(w for w in (1600, 1280, 800) if (STATIC / f"media/{y}-{w}.webp").exists())
         img = photo(y, fill(L[lang]['galleryTitle'], year=y), sizes='(min-width: 961px) 420px, calc(100vw - 32px)', eager=y == SITE['gallery'][0])
         return (f'<li class="g-item" id="lurdy-{y}"><a class="g-photo" href="/media/{y}-{big}.webp">{img}</a>'
                 f'<div><h2 class="display-s">{title}</h2><p>{esc(g.get(y) or u["galleryPending"])}</p></div></li>')
-    items = "".join(item(y) for y in SITE["gallery"])
+    items = "".join(item(y) for y in SITE["gallery"] if (STATIC / f"media/{y}-800.webp").exists())  # a year shows once it has its photo
     return page("fotogalerie", lang, f'<ol class="gallery">{items}</ol>', lead=g["lead"], image="/media/2019-1600.webp")
 
 

@@ -115,7 +115,7 @@
   "sendError": "Non è stato possibile inviare il modulo. Controllate la connessione a internet e riprovate.",
   "source": "Codice sorgente",
   "removeFile": "Rimuovi",
-  "draftNote": "Il modulo viene salvato man mano, solo in questo browser, perché non lo perdiate; dopo l’invio viene cancellato. Gli allegati non vengono salvati.",
+  "draftNote": "Un modulo iniziato resta solo in questo browser, senza allegati.",
   "draftClear": "Cancella il modulo",
   "chooseFiles": "Scegli i file",
   "errorServer": "Non è stato possibile inviare il modulo a causa di un problema tecnico. I dati inseriti restano salvati nel vostro browser; riprovate tra poco oppure inviate il modulo via e-mail a lurdy@lurdy.eu.",
@@ -172,8 +172,7 @@
   "gateLabel": "Password",
   "gateGo": "Continua",
   "codeWrong": "La password non è corretta. La controlli o scriva a lurdy@lurdy.eu.",
-  "galleryPending": "Le foto e un breve resoconto di questo pellegrinaggio arriveranno presto.",
-  "galleryPhotoSoon": "Foto in arrivo"
+  "galleryPending": "Le foto e un breve resoconto di questo pellegrinaggio arriveranno presto."
  },
  "nav": [
   "ucast",
@@ -191,13 +190,13 @@
    "url": "/it/partecipare/",
    "title": "Partecipare",
    "description": "Come iscriversi al pellegrinaggio dell’Ordine a Lourdes, come pagare e come comunicare con noi.",
-   "body": "<p class=\"lead\">Se queste informazioni vi interessano e desiderate partecipare al pellegrinaggio con noi, procedete come segue:</p><ol class=\"steps\"><li><b>Inviate l’iscrizione</b><span>Scegliete il modulo del vostro gruppo nella pagina <a href=\"{prihlasky}\">Iscrizioni</a>.</span></li><li><b>Attendete la nostra comunicazione</b><span>Riceverete un messaggio sull’accettazione della vostra iscrizione al pellegrinaggio e, insieme, un codice di pagamento personale (simbolo variabile).</span></li><li><b>Pagate la quota del pellegrinaggio</b><span>Sul conto n. {account} (IBAN {iban}), indicando il codice di pagamento che vi è stato assegnato.</span></li><li><b>Indicazioni pratiche</b><span>A tempo debito riceverete ulteriori informazioni sulla partenza e sullo svolgimento del pellegrinaggio.</span></li></ol><p>Se desiderate partecipare al pellegrinaggio, inviate subito il modulo compilato. Può comunque succedere che i posti siano già esauriti e che non possiamo accettare la vostra iscrizione. Credeteci: non lo facciamo per cattiva volontà e facciamo tutto il possibile per accogliere il maggior numero di richieste. Vi preghiamo di attendere finché non vi invieremo un messaggio o non vi contatteremo noi.</p><h2>Indicazioni pratiche</h2><p>In base all’esperienza degli anni precedenti e vista la mole di lavoro che l’organizzazione del pellegrinaggio comporta, abbiamo dovuto adottare le seguenti misure:</p><ul><li>non inviamo i moduli d’iscrizione per posta: si possono scaricare da questo sito o compilare online,</li><li>inviate i moduli compilati per e-mail a <a href=\"mailto:{email}\">{email}</a> oppure per posta all’indirizzo {post}; scrivete ben visibile sulla busta la parola «Lurdy»,</li><li>tutte le ulteriori informazioni vi saranno inviate per e-mail,</li><li>vi preghiamo di non telefonare agli uffici del Gran Priorato di Boemia né di Maltézská pomoc: nessuno dei due si occupa dell’organizzazione del pellegrinaggio e non può fornire informazioni dettagliate,</li><li>per contattarci usate esclusivamente l’indirizzo <a href=\"mailto:{email}\">{email}</a>.</li></ul><p>Comprendiamo che questo possa creare difficoltà a molti di voi, ma senza queste misure la situazione sarebbe per noi ingestibile. Chiedete pure ad amici o familiari di aiutarvi con la posta elettronica.</p>"
+   "body": "<p class=\"lead\">Se queste informazioni vi interessano e desiderate partecipare al pellegrinaggio con noi, procedete come segue:</p><ol class=\"steps\"><li><b>Inviate l’iscrizione</b><span>Scegliete il modulo del vostro gruppo nella pagina <a href=\"{prihlasky}\">Iscrizioni</a>.</span></li><li><b>Attendete la nostra comunicazione</b><span>Riceverete un messaggio sull’accettazione della vostra iscrizione al pellegrinaggio e, insieme, un codice di pagamento personale (simbolo variabile).</span></li><li><b>Pagate la quota del pellegrinaggio</b><span>Sul conto n. {account} (IBAN {iban}), indicando il codice di pagamento che vi è stato assegnato.</span></li><li><b>Indicazioni pratiche</b><span>A tempo debito riceverete ulteriori informazioni sulla partenza e sullo svolgimento del pellegrinaggio.</span></li></ol><p>Se desiderate partecipare al pellegrinaggio, inviate subito il modulo compilato. Può comunque succedere che i posti siano già esauriti e che non possiamo accettare la vostra iscrizione. Credeteci: non lo facciamo per cattiva volontà e facciamo tutto il possibile per accogliere il maggior numero di richieste. Vi preghiamo di attendere finché non vi invieremo un messaggio o non vi contatteremo noi.</p><h2>Indicazioni pratiche</h2><p>In base all’esperienza degli anni precedenti e vista la mole di lavoro che l’organizzazione del pellegrinaggio comporta, abbiamo dovuto adottare le seguenti misure:</p><ul><li>non inviamo i moduli d’iscrizione per posta: si possono scaricare da questo sito o compilare online,</li><li>inviate i moduli compilati per e-mail a <a href=\"mailto:{email}\">{email}</a> oppure per posta all’indirizzo {post}; scrivete ben visibile sulla busta la parola «Lurdy»,</li><li>tutte le ulteriori informazioni vi saranno inviate per e-mail,</li><li>vi preghiamo di non telefonare agli uffici del Gran Priorato di Boemia né di Maltézská pomoc: nessuno dei due si occupa dell’organizzazione del pellegrinaggio e non può fornire informazioni dettagliate.</li></ul><p>Comprendiamo che questo possa creare difficoltà a molti di voi, ma senza queste misure la situazione sarebbe per noi ingestibile. Chiedete pure ad amici o familiari di aiutarvi con la posta elettronica.</p>"
   },
   "prihlasky": {
    "url": "/it/iscrizioni/",
    "title": "Iscrizioni",
    "description": "Moduli d’iscrizione al pellegrinaggio dell’Ordine a Lourdes per malati, pellegrini e membri della squadra.",
-   "body": "<p class=\"lead\">Per iscrivervi al pellegrinaggio, procedete come segue:</p><ol class=\"steps\"><li><b>Scegliete il vostro gruppo</b><span>Malato alloggiato all’Accueil (soprattutto persone in sedia a rotelle e malati gravi), malato alloggiato in albergo (malati che camminano), pellegrino in buona salute alloggiato in albergo, oppure membro della squadra.</span></li><li><b>Compilate il modulo</b><span>Scegliete qui sotto il modulo che vi riguarda e compilatelo online, oppure scaricatelo e inviatelo per e-mail o per posta.</span></li><li><b>Attendete la nostra risposta</b><span>Al più presto vi invieremo informazioni dettagliate sul pagamento, sulla data di partenza e sul resto del programma.</span></li></ol><h2>Consenso al trattamento dei dati personali</h2><p>Iscrivendovi al pellegrinaggio, acconsentite che Maltézský nadační fond LOURDES tratti, ai fini dell’organizzazione del pellegrinaggio, i dati personali indicati nel modulo, compresi i dati relativi al vostro stato di salute e alle cure di cui avete bisogno. Dopo il pellegrinaggio i dati personali possono essere trattati solo per fini statistici e di archiviazione. Maggiori dettagli si trovano nell’<a href=\"{privacy}\">informativa sulla privacy</a>.</p><p>Inviando l’iscrizione dichiarate di essere consapevoli che informazioni false o incomplete sul vostro stato di salute possono causare complicazioni o mettere in pericolo la vostra vita, e ve ne assumete la piena responsabilità.</p>"
+   "body": "<p class=\"lead\">Per iscrivervi al pellegrinaggio, procedete come segue:</p><ol class=\"steps\"><li><b>Compilate il modulo</b><span>Online, oppure scaricatelo e inviatelo per e-mail o per posta.</span></li><li><b>Attendete la nostra risposta</b><span>Al più presto vi invieremo informazioni dettagliate sul pagamento, sulla data di partenza e sul resto del programma.</span></li></ol><h2>Consenso al trattamento dei dati personali</h2><p>Iscrivendovi al pellegrinaggio, acconsentite che Maltézský nadační fond LOURDES tratti, ai fini dell’organizzazione del pellegrinaggio, i dati personali indicati nel modulo, compresi i dati relativi al vostro stato di salute e alle cure di cui avete bisogno. Dopo il pellegrinaggio i dati personali possono essere trattati solo per fini statistici e di archiviazione. Maggiori dettagli si trovano nell’<a href=\"{privacy}\">informativa sulla privacy</a>.</p><p>Inviando l’iscrizione dichiarate di essere consapevoli che informazioni false o incomplete sul vostro stato di salute possono causare complicazioni o mettere in pericolo la vostra vita, e ve ne assumete la piena responsabilità.</p>"
   },
   "nemocni": {
    "url": "/it/iscrizioni/malati/",
@@ -355,7 +354,7 @@
  "galleryTitle": "Lourdes {year}",
  "fields": {
   "relative": "Familiare da contattare",
-  "health": "Stato di salute",
+  "health": "Descrivete il vostro stato di salute",
   "doctor": "Medico di base",
   "other": "Altre informazioni",
   "name": "Nome e cognome",
@@ -368,9 +367,9 @@
   "mobile": "Cellulare",
   "times": "Quante volte avete già partecipato al nostro pellegrinaggio?",
   "years": "In quali anni?",
-  "relname": "Nome e cognome",
-  "relphone": "Telefono (fisso)",
-  "relmobile": "Cellulare",
+  "relname": "Nome e cognome della persona di contatto",
+  "relphone": "Telefono fisso della persona di contatto",
+  "relmobile": "Cellulare della persona di contatto",
   "disability": "Grado di disabilità (tessera ceca TP / ZTP / ZTP/P) e mobilità",
   "otherlimit": "Altra limitazione",
   "diagnoses": "Diagnosi",
@@ -449,13 +448,13 @@
   "gp_first": "Nome del medico",
   "gp_last": "Cognome del medico",
   "gp_address": "Indirizzo dell’ambulatorio con CAP",
-  "gp_phone": "Telefono",
-  "gp_email": "E-mail",
-  "rel_first": "Nome",
-  "rel_last": "Cognome",
-  "rel_address": "Indirizzo con CAP",
-  "rel_phone": "Telefono",
-  "rel_email": "E-mail",
+  "gp_phone": "Telefono del medico",
+  "gp_email": "E-mail del medico",
+  "rel_first": "Nome della persona di contatto",
+  "rel_last": "Cognome della persona di contatto",
+  "rel_address": "Indirizzo della persona di contatto, con CAP",
+  "rel_phone": "Telefono della persona di contatto",
+  "rel_email": "E-mail della persona di contatto",
   "escort": "Viaggia con lei un familiare o un altro accompagnatore? Chi?",
   "g_subsidy": "Pagamento del pellegrinaggio",
   "subsidy": "Come pagherà il pellegrinaggio?",
