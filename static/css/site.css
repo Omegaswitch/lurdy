@@ -312,7 +312,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
   .cart-toggle{cursor:pointer;min-height:40px}
   .cart-toggle::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-135deg);transition:transform var(--med) var(--ease)}
   .cart.open .cart-toggle::after{transform:rotate(45deg)}
-  .page-side .cart:not(.open)>:not(h2){display:none}
+  .page-side .cart:not(.open)>:not(h2):not(.cart-msg){display:none}
   /* the open list dims and blurs the page behind it; a tap there closes it (site.js) */
   body:has(.page-side .cart.open:not([hidden]))::after{content:"";position:fixed;inset:0;z-index:39;background:rgba(17,17,17,.42);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:fade-in 300ms var(--ease) both}
   .cart-tip-text{right:-8px;bottom:calc(100% + 8px);top:auto}

@@ -712,14 +712,9 @@
           store(null); f.reset(); chosen = []; render(); if (note) note.hidden = true;
           editing = null;
           if (location.search) history.replaceState(null, "", location.pathname);
-          if (cartBox) {  // on phones the bar opens to show it went in, then folds back so the form is free again
-            cartBox.classList.add("open");
-            clearTimeout(cartBox._fold);
-            cartBox._fold = setTimeout(function () { cartBox.classList.remove("open"); var t = cartBox.querySelector(".cart-toggle"); if (t) t.setAttribute("aria-expanded", "false"); }, 4000);
-          }
           cartRender(CU && (finished ? CU.cartSaved : CU.cartDraftSaved));
           var top = document.querySelector(".page-head") || f;
-          if (top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (top.getBoundingClientRect().top < 0) top.scrollIntoView();
         }).catch(function () {}).then(function () { saving = false; });
       };
       cartBtn.addEventListener("click", function () {
