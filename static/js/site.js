@@ -579,7 +579,7 @@
       store(null); f.reset(); chosen = []; render(); say(""); note.hidden = true;
     });
 
-    // Errors in words (GOV.UK): each under its label and hint, and a summary at the top linking to each field.
+    // Errors in words (GOV.UK): each under its field, and a summary at the top linking to each field.
     // The browser's own bubbles stay for any form without the texts.
     var E = JSON.parse(f.getAttribute("data-errors") || "null");
     if (E) f.noValidate = true;
@@ -616,8 +616,7 @@
         var msg = why(el), p = document.createElement("p");
         p.className = "field-error"; p.id = (el.id || el.name) + "-err"; p.textContent = msg;
         box.classList.add("has-error"); el.setAttribute("aria-invalid", "true");
-        var after = box.querySelector(":scope > .hint") || box.querySelector(":scope > label, :scope > legend");
-        if (box.classList.contains("consent") || !after) box.appendChild(p); else after.insertAdjacentElement("afterend", p);
+        box.appendChild(p);
         list.push({ el: el, text: nameOf(box, el) + ": " + msg });
       });
       if (!list.length) return true;
