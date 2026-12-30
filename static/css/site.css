@@ -543,7 +543,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .field.choice{border:0;margin:0;padding:0;display:grid;gap:4px}
 .apply fieldset.choice{display:block;min-width:0}
 .apply fieldset.choice>legend{font:600 .95rem/1.4 var(--ui);border:0;margin:0 0 4px;padding:0}
-.hint{font-size:.85rem;color:var(--muted)}
+.hint{display:block;font-size:.85rem;color:var(--muted)}
 /* the code gate in front of the form (site.js): until it is right, only the gate shows */
 .gate{padding:var(--s5);margin:0 0 var(--s6);background:var(--grey);border-top:3px solid var(--red);gap:var(--s2)}
 .gate-title{margin:0;font:500 1.35rem/1.25 var(--display);color:var(--ink-strong)}
@@ -568,7 +568,6 @@ fieldset>p.hint{margin:0 0 var(--s4);max-width:68ch}
 dialog.ask{border:0;border-top:4px solid var(--red);border-radius:2px;padding:var(--s5) var(--s6);max-width:min(560px,calc(100vw - 32px));box-shadow:0 20px 60px rgba(0,0,0,.25);color:var(--ink)}
 dialog.ask::backdrop{background:rgba(17,17,17,.42);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 dialog.ask fieldset{border:0;padding:0;margin:0}
-dialog.ask legend{font-size:1.35rem;font-weight:700;color:var(--ink-strong);padding:0;margin-bottom:var(--s3)}
 dialog.ask .opts label{padding:var(--s2) 0}
 .ask-buttons{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
 .apply input:not([type=checkbox]):not([type=radio]),.apply textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #8a8a8a;border-radius:2px;font:inherit;font-size:1rem;color:var(--ink-strong);background:#fff}
