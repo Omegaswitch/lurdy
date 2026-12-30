@@ -617,7 +617,7 @@
         p.className = "field-error"; p.id = (el.id || el.name) + "-err"; p.textContent = msg;
         box.classList.add("has-error"); el.setAttribute("aria-invalid", "true");
         box.appendChild(p);
-        list.push({ el: el, text: nameOf(box, el) + ": " + msg });
+        list.push({ el: el, text: nameOf(box, el) });
       });
       if (!list.length) return true;
       var sum = document.createElement("div"), h = document.createElement("h2"), ul = document.createElement("ul");
@@ -630,7 +630,7 @@
       });
       sum.appendChild(h); sum.appendChild(ul);
       f.insertBefore(sum, f.firstChild);
-      sum.focus();
+      sum.focus({ preventScroll: true }); sum.scrollIntoView();
       return false;
     }
     if (E) {
