@@ -38,7 +38,7 @@ The function is a Vercel serverless function. It validates the submission agains
 
 Attachments: up to 5 photos or PDFs, 4 MB in total. `static/js/site.js` shrinks them on the visitor's device before upload, so nothing goes to any outside service:
 - photos are redrawn on a canvas at 2000 px as JPEG;
-- PDFs over 1 MB go through Ghostscript compiled to WebAssembly (`static/js/pdf-worker.js`, `static/js/vendor/ghostscript-1.1.0/`), loaded only when such a PDF is attached.
+- When all files together are over 4 MB, PDFs over 1 MB go through Ghostscript compiled to WebAssembly (`static/js/pdf-worker.js`, `static/js/vendor/ghostscript-1.1.0/`), loaded only then.
 
 The upload then runs with a progress bar. The server checks each file by its first bytes and attaches it to the email.
 

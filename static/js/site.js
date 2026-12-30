@@ -480,10 +480,11 @@
     // Each file starts shrinking the moment it is picked (one at a time: Ghostscript is memory-hungry on older phones),
     // so sending only has to upload. done: file → its shrunk version.
     var queue = Promise.resolve(), jobs = new Map(), done = new Map();
+    function tooBig() { return chosen.reduce(function (n, x) { return n + (done.get(x) || x).size; }, 0) > LIMIT; }
     function prep(file) {
       if (!jobs.has(file)) {
         jobs.set(file, queue = queue.then(function () {
-          return TYPES.indexOf(file.type) < 0 ? file : (file.type === "application/pdf" ? shrinkPdf(file) : shrinkImage(file));
+          return TYPES.indexOf(file.type) < 0 ? file : (file.type === "application/pdf" ? (tooBig() ? shrinkPdf(file) : file) : shrinkImage(file));
         }).catch(function () { return file; }).then(function (out) { done.set(file, out); render(); return out; }));
       }
       return jobs.get(file);
@@ -516,7 +517,9 @@
       chosen = chosen.concat(picked);
       input.value = "";  // the list above is now the source of truth
       render(); check();
-      picked.forEach(prep);
+      // PDFs are shrunk only when all files together are over the limit (the tool for it is an 11 MB download)
+      if (tooBig()) chosen.forEach(function (x) { if (done.get(x) === x) { jobs.delete(x); done.delete(x); } });
+      chosen.forEach(prep);
     });
 
     // the unfinished application is kept in this browser until it is sent (not attachments, not the consents)
