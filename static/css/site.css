@@ -189,6 +189,8 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
   .menu>.nav-list{overflow:hidden;min-height:0}
   .js .menu{grid-template-rows:0fr}
   .js .menu.open{grid-template-rows:1fr}
+  .js .menu>.nav-list{visibility:hidden;transition:visibility 0s var(--med)}  /* closed: the keyboard and screen readers skip it */
+  .js .menu.open>.nav-list{visibility:visible;transition-delay:0s}
   .nav-list{flex-direction:column}
   .nav-list>li{display:grid;grid-template-columns:1fr auto;border-top:1px solid rgba(255,255,255,.12)}
   .nav-list>li>a{text-align:left;padding:13px max(var(--gutter),env(safe-area-inset-left,0px));border-right:0;font-size:.85rem}
