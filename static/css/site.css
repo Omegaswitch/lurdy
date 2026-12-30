@@ -250,6 +250,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 
 .prose{max-width:68ch;display:grid;gap:1.05em;font-size:1.0625rem}
 .prose h2{font:500 1.6rem/1.2 var(--display);margin-top:.9em}
+.prose>h2:first-child{margin-top:0}
 .prose h3{font:600 1.1rem/1.35 var(--ui);margin-top:.6em}
 .prose h4{font:600 1rem/1.4 var(--ui)}
 .prose ul,.prose ol{margin:0;padding-left:1.3em;display:grid;gap:.35em}
