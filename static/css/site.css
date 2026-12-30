@@ -356,9 +356,9 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .choose h2{margin-bottom:var(--s4)}
 .choose .notice{margin-bottom:var(--s5);max-width:none}
 .form-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
-.form-cards li{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule);border-top:4px solid var(--red);transition:box-shadow var(--med) var(--ease),transform var(--med) var(--ease)}
+.form-cards li{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule);border-top:4px solid var(--red);transition:box-shadow var(--med) var(--ease)}
 .form-cards a{flex:1;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s5);text-decoration:none;color:var(--ink)}
-.form-cards li:hover:not(:has(a[data-off-until])){box-shadow:0 14px 34px rgba(0,0,0,.12);transform:translateY(-3px)}
+.form-cards li:hover:not(:has(a[data-off-until])){box-shadow:0 14px 34px rgba(0,0,0,.12)}
 .form-cards b{font:500 1.4rem/1.2 var(--display);color:var(--ink-strong)}
 .card-lead{flex:1;font-size:.95rem;color:var(--muted)}
 .btn--big{justify-content:center;min-height:54px;width:100%;font-size:1rem;letter-spacing:.02em}
