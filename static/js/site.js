@@ -131,10 +131,13 @@
     // Choosing a card asks for the code inside the card: it grows to show a field and a button; the loader runs while
     // it is checked, then the field turns green with a tick and the steps go on. Kept in this browser once right.
     var hash = wz.getAttribute("data-code-hash");
-    // only the chosen card grows: the others keep the height they have now
+    // only the chosen card grows, from the height all had before: the others keep it, also when another card is chosen next
     function holdOthers(li) {
       var list = wz.querySelector(".form-cards");
-      list.querySelectorAll("li").forEach(function (x) { x.style.height = li && x !== li ? x.offsetHeight + "px" : ""; });
+      list.querySelectorAll("li").forEach(function (x) {
+        if (li && !list.classList.contains("one-open")) x._h = x.offsetHeight + "px";
+        x.style.minHeight = li ? x._h : "";
+      });
       list.classList.toggle("one-open", !!li);
     }
     function withCode(li, then) {
@@ -165,7 +168,7 @@
                 inp.focus(); inp.select(); return;
               }
               try { localStorage.setItem("regcode", code); } catch (e) {}
-              box.querySelector(".code-row").classList.add("ok"); inp.readOnly = true; btn.hidden = true;
+              box.querySelector(".code-row").classList.add("ok"); inp.readOnly = true; btn.style.visibility = "hidden";
               setTimeout(function () { box._then(); }, 750);
             });
           };
