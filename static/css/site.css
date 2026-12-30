@@ -74,7 +74,7 @@ p{margin:0}
 .link-strong{font-weight:600;text-decoration:none;color:var(--red)}
 .link-strong:hover{text-decoration:underline}
 .band-grey .link-strong,.band-grey a:not(.btn){color:var(--red-text)}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s5);background:var(--red);color:#fff;font-weight:600;text-decoration:none;border-radius:2px;transition:background var(--fast) var(--ease),transform var(--fast) var(--ease)}
+.btn{font-size:inherit;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s5);background:var(--red);color:#fff;font-weight:600;text-decoration:none;border-radius:2px;transition:background var(--fast) var(--ease),transform var(--fast) var(--ease)}
 .btn:hover{background:#c41513}
 .btn:active{transform:translateY(1px)}
 
@@ -681,5 +681,5 @@ button.btn{border:0;font-family:var(--ui);cursor:pointer}
   .groups li{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
   .apply fieldset{grid-template-columns:minmax(0,1fr)}
   .submit{padding:var(--s5)}
-  .btn--submit{width:100%;justify-content:center}
+  .btn--submit,.btn--cart{width:100%;justify-content:center}
 }
