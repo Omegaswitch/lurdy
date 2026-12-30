@@ -80,21 +80,21 @@ p{margin:0}
 
 /* ---------- page transitions (cross-document view transitions, progressive) ---------- */
 @view-transition{navigation:auto}
-/* the transition name makes the header its own stacking context; lift it so dropdowns sit above animated page content */
-.site-header{view-transition-name:site-header;position:relative;z-index:30}
+/* lifted so dropdowns sit above animated page content */
+.site-header{position:relative;z-index:30}
 /* the menu bar stays at the top once the page scrolls past the banner: the header is sticky, shifted up by
    everything above the menu (site.js measures it into --stick); without JavaScript the header scrolls away as before */
 .site-header.sticky{position:sticky;top:calc(-1 * var(--stick,0px))}
 html.has-sticky{scroll-padding-top:calc(var(--nav-h,0px) + 24px)}
 @media (max-width:960px){.site-header.sticky .menu.open>.nav-list{max-height:calc(100dvh - var(--nav-h,48px));overflow-y:auto;overscroll-behavior:contain}}
-.site-footer{view-transition-name:site-footer}
-/* the Magistry frame holds still: the new header and footer are shown at once (the old ones, which may carry an open mobile menu, are dropped) */
+/* within a section the Magistry frame holds still: the new header and footer are shown at once (the old ones, which may carry an open mobile menu, are dropped) */
 ::view-transition-group(site-header),::view-transition-group(site-footer),::view-transition-new(site-header),::view-transition-new(site-footer){animation:none}
 ::view-transition-old(site-header),::view-transition-old(site-footer){display:none}
 /* the page beneath: the browser's own balanced cross-fade (no dip to white), slowed a little, no movement */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:550ms;animation-timing-function:cubic-bezier(.4,0,.2,1)}
-/* within a section: the side menu stays put, the content slides in from the right */
-html:active-view-transition-type(lang) .site-header,html:active-view-transition-type(lang) .site-footer{view-transition-name:none}
+/* within a section: header, side menu and footer stay put, the content slides in from the right */
+html:active-view-transition-type(slide) .site-header{view-transition-name:site-header}
+html:active-view-transition-type(slide) .site-footer{view-transition-name:site-footer}
 html:active-view-transition-type(lang)::view-transition-old(root){animation:lang-out 180ms cubic-bezier(.4,0,1,1) both}
 html:active-view-transition-type(lang)::view-transition-new(root){animation:lang-in 280ms cubic-bezier(.2,0,0,1) both}
 @keyframes lang-out{to{opacity:0}}
